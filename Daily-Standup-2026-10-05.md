@@ -1,12 +1,10 @@
 # 2026-10-05 데일리 스탠드업
 
 ## 회의록
+2026-10-05 · MVP 공유와 제품 방향
 
-### 2026-10-05 · MVP 공유와 제품 방향
-
-> ⏰ 
-
-##### Weekly TODO
+```
+Weekly TODO
 
 - 해성
     - PPT 만들기 `수요일`
@@ -22,25 +20,21 @@
         - 오늘 이야기 나온거 바탕으로 제품 개선하기 
 - 공통
     - schedule excel update `목요일`
+```
 
-##### 오늘의 어젠다
+Agenda
 
 1. MVP 공유
     1. 각자 어려웠던거/서로에게 질문할거 (ex. 이런 문제 어떻게들 푸셨나요?)
-        1. 해성: 
-        1. AI에게 일정 설정 자체를 맡기기
+        * AI에게 일정 설정 자체를 맡기기
+        * dotts, muse → personal agent service에 연결할 수 있게 (mcp)
 
-    dotts, muse → personal agent service에 연결할 수 있게 (mcp)
-
-    
-
-1. 수업 제출물 준비
+2. 수업 제출물 준비
     1. 수요일 발표 자료 준비
     - 스케쥴 → 엑셀 업데이트 후 캡처
-        - 유저 인터뷰도 하고 개인별 sdd 로 mvp 하나씩 만들어 논의했다
+    - 유저 인터뷰도 하고 개인별 sdd 로 mvp 하나씩 만들어 논의했다
     - 라이브 데모
-    - 깃 브랜치 설명:  For each branch, briefly explain its **purpose**, **origin branch**, and **merge plan**
-        - Github flow 방식을 채택하기로 했다
+    - 깃 브랜치 설명: Github flow 방식을 채택하기로 했다
     - **Req & Spec / Design Documents**
     - Discuss your team’s main **difficulties** at the current stage.
         - scope
@@ -49,24 +43,10 @@
             - 장표 하나로 만들기
     - 문자로 온보딩하는 ux
 
-    ⇒ PPT & 발표
+3. 기능 논의 - UX principle
 
-    
-
-    b. 금요일 제출물 준비
-
-    
-
-1. 기능 논의
-
-[Untitled](https://app.notion.com/p/3ed2cfba780a8110a77bea3b43547b53) 
-
-[기획 디벨롭](https://app.notion.com/p/3eb2cfba780a8007961cd3920ec81380) 
-
-####### UX principle
-
-1. chat based
-1. non register도 쉽게 온보딩
+-  chat based
+-  non register도 쉽게 온보딩
 
 - 사용자가 명시적으로 볼 수 있는 ui는 최대한 숨기는 방향 (cerebravally)
     - 채팅과 캘린더 커넥션
@@ -76,9 +56,7 @@
     - 채팅 화면에서 버튼으로 캘린더 넘어가는 오픈소스
     - 상세한 manifestation (한국인) vs 해줘 (미국인) ⇒ 구석에 setup 숨겨놓는 느낌
 
-    
-
-- 은우님 데모의 경우 운전 등 상황에 음성인식도 가능하게 하면 좋을 듯 
+- 음성인식도 가능하게 하면 좋을 듯 
 - 닷츠와 닷츠끼리 얘기해도 일정을 잡는 상황에, 닷츠 사용자에게 이 서비스가 필요할까?
     - 닷츠 쓰는 사람과 뮤즈 쓰는 사람 등 서로 다른 에이전트를 사용할 경우의 중간 레이어
     - 슬랙이나 메일 활용
@@ -93,7 +71,7 @@
 - guest의 imessage onboarding: 연락처 추가 불편
     - 링크를 놓쳤을 때 
 
-###### 수요일까지 역할분배
+4. 수요일까지 역할분배
 
 Goal : 
 
@@ -109,7 +87,7 @@ Goal :
 
 ---
 
-#### 소개원실 팀 회의 — MVP 공유와 기능·역할 논의
+## 회의록 전사 요약본
 
 > 💡 TL;DR — 네 명이 만든 MVP를 비교한 뒤 도현의 문서·인프라를 공통 뼈대로 삼아 하나의 방향으로 통합한다. 핵심 경험은 채팅 기반 일정 조율과 낮은 게스트 진입 장벽이다.
 
@@ -229,12 +207,3 @@ Goal :
 - **speaker_2 — 해성:** 캘린더 링크·예약 MVP 시연, 발표 자료와 저장소 업데이트 논의.
 - **speaker_3 — 은우:** AI 기반 선호 시간·예약 MVP 시연, UX·MCP·통합 방향 논의.
 
-###### 전사 품질 메모
-
-Scribe v2 한국어 화자 분리 전사. 참석자 이름(도현·은우·유진·해성), 소개원실, SDPP, 과목명을 인식 용어로 전달했다. 화자 매핑은 사용자가 제공한 참석자 목록과 녹음 속 자기소개·호칭·발언 연결을 대조했다. 고유명사와 제품명 일부(예: Datch, Photon, AgentMail, OpenSpec, Gemma)는 음성 인식 오기가 있을 수 있어 요약에서는 문맥상 확인 가능한 표기로 정리했으며, 원문 전사는 인식 결과를 유지했다. 중간 발표 날짜처럼 발언이 엇갈린 사항은 확정하지 않았다.
-
----
-
-→ 원문 전사: [[2026-10-05 소개원실 팀 회의 — MVP 공유와 기능·역할 논의 (전사)]]
-
-- 원문 전사 / Raw Transcript
