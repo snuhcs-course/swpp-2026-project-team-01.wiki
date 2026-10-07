@@ -55,52 +55,7 @@
 
     b. 금요일 제출물 준비
 
-    **1. GitHub Update**
-
-    Create a separate Wiki page for each document.Please follow the guidelines below, available on eTL under the **Project** folder:
-
-    - `2 - Requirements & Specifications Guidelines`
-    - `3 - Design Documentation Guidelines`
-
     
-
-    **2️⃣ Daily Standup Meeting Log**
-
-    Create a **Daily Standup Meeting Log** page on your team’s GitHub repository Wiki. K**eep the log updated after each meeting throughout the iteration.**
-
-    **3️⃣ Working Demo (MVP)**
-
-    Create a separate branch named `iteration-1-demo` and push your working demo code to this branch.Include a `README.md` file in the root of the branch containing:
-
-    - **How to run your demo**
-        - Clear setup and execution instructions
-        - The development/execution environment you used
-    - **What your demo demonstrates**
-        - Features implemented
-        - Goals achieved and/or what you intended to validate through the prototype
-    - **A short demo video**
-        - Show the key functionalities of your prototype.
-        - The video does not need to be polished or professionally edited. It just needs to clearly demonstrate that the key features are working.
-
-    **2. eTL Submission**
-
-    Submit a single ZIP file named:`team{X}-iter1.zip`The ZIP file should contain:
-
-    - **Requirements & Specifications (PDF)**
-        - Filename: `team{X}-iter1-reqspec.pdf`
-        - Example: `team7-iter1-reqspec.pdf`
-    - **Design Documents (PDF)**
-        - Filename: `team{X}-iter1-design.pdf`
-        - Example: `team7-iter1-design.pdf`
-    - **Project Schedule (XLSX)**
-        - Filename: `team{X}-iter1-schedule.xlsx`
-        - Example: `team7-iter1-schedule.xlsx`
-
-    ⇒ 자기 맡은 스케줄 수요일까지 채우기
-
-    - **AI Collaboration Report (PDF)**
-        - Filename: `team{X}-iter1-AI-collaboration-report.pdf`
-        - Example: `team7-iter1-AI-collaboration-report.pdf`
 
 1. 기능 논의
 
