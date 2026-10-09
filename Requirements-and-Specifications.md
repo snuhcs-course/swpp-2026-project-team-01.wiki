@@ -59,7 +59,7 @@ We expect more people to use personal AI agents for everyday tasks over the comi
 To compare CalTalk with tools relevant to its initial founder and VC users, we include Google Calendar, which the product connects to, and Calendly, Morgen, Openavail, and Skej, which were raised in the TA proposal feedback.
 
 | Criterion | Calendly | Google Calendar | Morgen | Openavail | Skej | CalTalk |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Guest scheduling link | O | O | O | O | O | O |
 | AI scheduling through a CC email thread | O | X | X | X | O | X |
 | Conversational assistant on the guest link | X | X | X | X | O | O |
