@@ -17,9 +17,6 @@ Four MVPs were built on separate branches; links are commit-pinned.
 
 ## 2. Prompt History
 
-- [Choi Haeseong, 10-04] “그럼 일단 Next.js 를 쓰도록 하자. first-MVP.md에 그거 적어줘. 최종 확정여부는 아니지만 일단 first mvp는 그걸로 하겠다고.”
-- [Lee Eunwoo, 10-05] “가져온 일정 확인 보정과 시간 프로필 설정하기가 어떻게 다른거지? 같은 동작인거같은데 아냐?”
-
 Full team-member prompt records: [[Iteration-1-Prompt-Log]]. Cho Yujin's original MVP-generation conversation was deleted, so its prompts and exact model cannot be recovered.
 
 ## 3. What AI Did Well
@@ -46,4 +43,6 @@ No direct manual edits to AI-generated code were confirmed. Manually written ini
 
 ## 7. Takeaway for Iteration 2
 
-Test UI builds and database integration separately; challenge unsupported claims that a task is impossible. Building four MVPs independently showed us how much the level of detail in a spec can change the resulting product. Next iteration, we should agree on the core requirements and their level of detail before building in parallel.
+- A successful UI build does not prove that database integration works; test the two separately.
+- When AI says something is impossible, ask for its reasoning. Often, a follow-up question alone resolves the issue.
+- Building four MVPs independently showed us how much the level of detail in a spec can change the resulting product. Next iteration, we should agree on the core requirements and their level of detail before building in parallel.
