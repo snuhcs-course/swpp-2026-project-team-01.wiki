@@ -29,7 +29,7 @@ CalTalk is an AI scheduling assistant for external one-to-one meetings, starting
 
 ## 3. Customers, problem, and product direction
 
-### 3.1 Initial customers and users
+### 3.1 Initial users
 
 | User | Typical situation | Need |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ CalTalk initially targets startup founders and VC investors who mainly use deskt
 
 These personas and their user stories suggest that a responsive web experience with a planned iMessage continuation path best fits their current scheduling habits. After user acceptance testing (UAT), we will use observed behavior and feedback to decide whether to add a dedicated mobile app or other channels, such as Slack and smartwatches.
 
-### 3.2 Long-term AaaS goal
+### 3.2 Long-term goal as an AaaS service
 
 CalTalk's longer-term goal is to become an Agent as a Service (AaaS) scheduling layer woven into people's daily routines, beyond founder–VC meetings. A free calendar slot does not capture meeting purpose, priorities, focus time, location, or the trip to the next commitment. Conventional booking links also leave negotiation and exceptions to the people involved. CalTalk aims to handle those exchanges while preserving each person's consent, the host's final decision, and private calendar information.
 
