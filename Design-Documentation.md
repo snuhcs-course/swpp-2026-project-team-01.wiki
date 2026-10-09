@@ -152,7 +152,7 @@ After an event is confirmed, CalTalk immediately checks the same host's open req
 | Authorization | Check host identity, ownership, role, grant scope and revocation on every read, stream and command; require completed setup before public availability or booking. MCP OAuth is distinct from Google consent and host approval. |
 | Data access | RLS restricts direct rows; privileged operations also enforce server-side resource checks. Separate host-private and guest projections. |
 | Secrets and retention | Keep keys out of source and client bundles. Encrypt Calendar credentials; hash continuation tokens. Do not log raw events, audio, codes or private notes. Set retention/deletion rules before launch. |
-| Accessible web UI | Use labeled keyboard controls, visible focus, screen-reader status and layouts at 200% zoom and 320/390/768/1440 px, targeting WCAG 2.2 AA. |
+| Accessible web UI | Use a responsive design that adapts to both mobile and desktop, so the layout does not break on mobile and users can use the UI intuitively. |
 | Responsiveness | Show feedback within two seconds for local UI actions at the pilot target of 100 active requests; longer provider work shows pending status and recovery. |
 
 ### 2.3. Design patterns
