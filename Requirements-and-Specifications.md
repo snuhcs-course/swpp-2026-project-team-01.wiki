@@ -1,7 +1,7 @@
 
 # Requirements and Specifications
 
-**Service Name: CalTalk
+**Service Name:** CalTalk
 
 **Version:** 1.0  
 **Last updated on:** 2026-10-09
