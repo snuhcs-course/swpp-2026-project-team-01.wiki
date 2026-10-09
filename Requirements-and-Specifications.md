@@ -33,8 +33,8 @@ CalTalk is an AI scheduling assistant for external one-to-one meetings, starting
 
 | User | Typical situation | Need |
 | --- | --- | --- |
-| Startup founder (host or requester) | Investor, advisor, recruiting, and partner meetings interrupt a changing workday. | Arrange external one-to-one meetings with less back-and-forth while protecting focus and travel time. |
-| VC investor (host or requester) | Frequent founder introductions and meetings across locations and time zones. | Delegate intake and negotiation but retain the final choice of whom to meet and when. |
+| Startup founder | Investor, advisor, recruiting, and partner meetings interrupt a hectic, changing workday. | Arrange external one-to-one meetings with less back-and-forth while protecting focus and travel time. |
+| VC investor | Frequent startup founder introductions and meetings across locations and time zones. | Delegate intake and negotiation but retain the final choice of whom to meet and when. |
 
 CalTalk initially targets startup founders and VC investors who mainly use desktop computers for work and use phones as a secondary device. The web experience remains responsive for setup and request review. Anyone can create a host account and complete setup; guests can request meetings without creating an account.
 
