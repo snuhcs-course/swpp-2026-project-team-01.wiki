@@ -27,7 +27,7 @@
 
 #### 2.1.1. Overall architecture
 
-CalTalk uses a client–server design for one host and one external guest per request. Web and personal-agent clients collect requests and display decisions. An AI assistant guides setup and negotiation through server-authorized tools. The server owns identity, calendar access, saved member preferences, scheduling rules, proposal versions and booking. This prevents client text, speech recognition or model output from becoming booking authority.
+CalTalk uses a client–server design for one host and one external guest per request. Web and personal-agent clients collect requests and display decisions. An AI assistant guides setup and negotiation through server-authorized tools. Supabase Auth provides account sessions, and Supabase PostgreSQL stores scheduling state and durable jobs. Application services verify resource access, apply scheduling rules and control booking. This prevents client text, speech recognition or model output from becoming booking authority.
 
 ![CalTalk overall architecture](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-01/docs/images/overall-architecture.png)
 
@@ -43,16 +43,16 @@ The boxes represent target React components and TypeScript modules, not JavaScri
 
 ![CalTalk backend class diagram](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-01/docs/images/backend-class-diagram.png)
 
-These are target service and adapter responsibilities within `lib/server/`, `agent/` and the entry adapters. The AI conversation runtime uses OpenAI and saves member-confirmed preferences. Scheduling reads the host's chosen Google or internal calendar; booking writes to that same source after host approval. `RequestStore` persists the shared request state.
+These are target service and adapter responsibilities within `lib/server/`, `agent/` and the entry adapters. `AuthorizationService` verifies Supabase Auth sessions and then checks application-specific access; a valid login alone does not approve a request. `SupabaseDBAdapter` accesses PostgreSQL through scoped queries and authorized RPCs, with RLS as an additional row boundary. The AI conversation runtime uses OpenAI and saves member-confirmed preferences. Scheduling reads the host's chosen Google or internal calendar; booking writes to that same source after host approval. `RequestStore` persists the shared request state through Supabase.
 
 | Component | Target module | Interface and responsibility |
 |---|---|---|
 | Web UI | `apps/web/` | Host `/app`, public `/{handle}`, protected `/booking/[bookingId]`; Google/manual calendar setup, member preference chat and typed cards for candidates and decisions. |
-| Identity | `lib/server/identity/` | Verify host admission, member sessions or nonmember request credentials, agent grants, resource ownership and revocation. |
+| Identity | `lib/server/identity/`, Supabase Auth | Verify member sessions with Supabase Auth, then check host admission, nonmember request credentials, agent grants, resource ownership and revocation. |
 | Conversation | `agent/` | Guide host setup and member preference conversations; separate host-private and requester contexts and call only authorized scheduling tools. |
 | Scheduling | `lib/server/scheduling/` | Validate intake, evaluate Google or manual calendar data, version proposals and record decisions. |
 | Booking jobs | `lib/server/booking/`, `lib/server/jobs/` | Recheck constraints and confirm one booking in the selected Google or internal calendar; reconcile uncertain Google outcomes. |
-| Data | `supabase/migrations/` | Durable manual calendar entries, member preferences, requests, decisions, grants, jobs and uniqueness constraints. |
+| Data | `lib/server/db/`, `supabase/migrations/` | Supabase PostgreSQL stores manual calendar entries, member preferences, requests, decisions, grants and jobs. Migrations define RLS, transactional RPCs and uniqueness constraints. |
 
 #### 2.1.4. External libraries and services
 
@@ -61,7 +61,7 @@ These are target service and adapter responsibilities within `lib/server/`, `age
 | Expo, React Native, `@supabase/supabase-js` | Current prototype UI and database client | In repository |
 | Next.js, React, TypeScript | Responsive first-release web application | Target in supplied architecture |
 | eve with direct OpenAI access | Conversation execution and structured extraction | Proposed; runtime and model choice need verification |
-| Supabase Auth and PostgreSQL | Host identity and durable scheduling state | Selected; target schema is not yet implemented |
+| Supabase Auth and PostgreSQL | Account sessions, RLS-protected records, transactional RPCs and durable scheduling jobs | Selected; the current prototype schema exists, but the target schema is not yet implemented |
 | Google Calendar API and Google Routes | Optional Google calendar availability/booking and two-sided travel estimates | Target provider integrations |
 | `@js-temporal/polyfill` | IANA time zones and daylight-saving ambiguity checks | Target dependency |
 | Cloudflare Email Service | Contact proof, recovery and booking notifications | Selected delivery direction |
