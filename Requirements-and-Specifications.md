@@ -26,7 +26,11 @@
 ## 2. Project abstract
 
 Startup founders juggle company operations, investor meetings, and crowded calendars. Scheduling meetings consumes time and energy better spent growing their own companies. CalTalk is an AI assistant for external one-to-one meetings, initially serving founders and venture capital investors. It considers meeting purpose, priorities, travel, and changes during negotiation alongside calendar availability.
+
+
 A host connects Google Calendar or enters availability in CalTalk, sets scheduling rules, and shares a link. A guest can request a meeting without an account through a web conversation using text or voice. Registered CalTalk guests can authorize their personal agents to apply preferences saved in advance. CalTalk clarifies requests, finds feasible times without exposing private calendar details, and lets participants interact smoothly through their agents even when they use different channels. The host retains a private assistant space and can add private meeting notes.
+
+
 The use of AI agents as workplace assistants is gradually emerging, beginning with technology-minded people such as startup founders. Thus, we expect a near future in which everyone has a personal AI assistant and communicate through it. Although CalTalk initially targets startup founders and investors, it aims to become an AaaS scheduling layer for everyone as AI literacy spreads.
 
 ## 3. Customers and product direction
