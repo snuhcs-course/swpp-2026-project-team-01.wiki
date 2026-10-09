@@ -27,7 +27,7 @@
 
 CalTalk is an AI scheduling assistant for external one-to-one meetings, starting with startup founders and venture capital investors. It addresses the gap between a free calendar slot and a meeting both people can actually accept: purpose, priorities, location, travel, and changes during negotiation all matter. The host connects Google Calendar or enters availability in a CalTalk calendar, sets scheduling boundaries, and shares a link. A guest can make a request without an account through a web conversation by typing or speaking. With the guest’s permission, a supported personal agent can instead apply preferences the guest saved in advance. CalTalk clarifies the request, finds feasible times without revealing private calendar details, and maintains one current proposal across the participants’ channels. The guest agrees to its exact details, and the authenticated host explicitly approves that same version. Before booking, CalTalk rechecks availability and travel, creates at most one calendar event, and shows Booked only after confirmation. The host retains a private assistant space and may add a private meeting note. Over time, CalTalk aims to become a trusted scheduling layer between different personal agents and part of everyday planning.
 
-## 3. Customers, problem, and product direction
+## 3. Customers and product direction
 
 ### 3.1 Initial users
 
