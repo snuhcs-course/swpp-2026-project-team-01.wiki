@@ -17,7 +17,7 @@ Four MVPs were built on separate branches; links are commit-pinned.
 
 ## 2. Prompt History
 
-Full team-member prompt records: [[Iteration-1-Prompt-Log]]. Cho Yujin's original MVP-generation conversation was deleted, so its prompts and exact model cannot be recovered.
+Full team-member prompt records: [[Iteration-1-Prompt-Log]].
 
 ## 3. What AI Did Well
 
