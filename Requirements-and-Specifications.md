@@ -10,7 +10,7 @@
 
 - [1. Document revision history](#1-document-revision-history)
 - [2. Project abstract](#2-project-abstract)
-- [3. Customers, problem, and product direction](#3-customers-problem-and-product-direction)
+- [3. Customers and product direction](#3-customers-problem-and-product-direction)
 - [4. Competitive landscape](#4-competitive-landscape)
 - [5. Functional requirements as user stories](#5-functional-requirements-as-user-stories)
 - [6. Non-functional requirements](#6-non-functional-requirements)
