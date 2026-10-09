@@ -1,9 +1,5 @@
 # Iteration 1 Prompt Log — Park Dohyeon
 
-박도현 개인 기여 초안의 프롬프트 기록 171건과 오류 대화 발췌를 모두 옮겼다.
-
-## 8. Appendix
-
 ### 확인 범위 전체 사용자 요청·답변 로그
 
 #### P001
