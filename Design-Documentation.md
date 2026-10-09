@@ -27,11 +27,10 @@
 
 #### 2.1.1. Overall architecture
 
-CalTalk uses a client–server design for one host and one external guest per request. Web and personal-agent clients collect requests and display decisions. An AI assistant guides setup and negotiation through server-authorized tools. Supabase Auth provides account sessions, and Supabase PostgreSQL stores scheduling state and durable jobs. Application services verify resource access, apply scheduling rules and control booking. This prevents client text, speech recognition or model output from becoming booking authority.
+CalTalk uses a client–server design for one host and one external guest per request. Web and personal-agent clients collect requests and display decisions. An AI assistant guides setup and negotiation through server-authorized tools. Supabase Auth provides account sessions, and Supabase PostgreSQL stores scheduling state and durable jobs. Application services verify resource access, apply scheduling rules and control booking. This prevents client text, speech recognition or model output from becoming booking authority. The frontend web is mainly constructed with responsive React with TypeScript.
 
 ![CalTalk overall architecture](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-01/docs/images/overall-architecture.png)
 
-The target web is responsive Next.js/React with TypeScript; the supplied architecture proposes eve for conversations. The checked-in application is currently an Expo prototype. Components below describe the target release unless marked as implemented.
 
 #### 2.1.2. Frontend class diagram
 
