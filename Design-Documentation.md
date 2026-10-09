@@ -48,7 +48,7 @@ These are target service and adapter responsibilities within `lib/server/`, `age
 | Component | Target module | Interface and responsibility |
 |---|---|---|
 | Web UI | `apps/web/` | Host `/app`, public `/{handle}`, protected `/booking/[bookingId]`; Google/manual calendar setup, member preference chat and typed cards for candidates and decisions. |
-| Identity | `lib/server/identity/`, Supabase Auth | Verify member sessions with Supabase Auth, then check host admission, nonmember request credentials, agent grants, resource ownership and revocation. |
+| Identity | `lib/server/identity/`, Supabase Auth | Verify member sessions with Supabase Auth, then check operation-specific host setup state, nonmember request credentials, agent grants, resource ownership and revocation. |
 | Conversation | `agent/` | Guide host setup and member preference conversations; separate host-private and requester contexts and call only authorized scheduling tools. |
 | Scheduling | `lib/server/scheduling/` | Validate intake, evaluate Google or manual calendar data, version proposals and record decisions. |
 | Booking jobs | `lib/server/booking/`, `lib/server/jobs/` | Recheck constraints and confirm one booking in the selected Google or internal calendar; reconcile uncertain Google outcomes. |
@@ -82,7 +82,7 @@ These are target service and adapter responsibilities within `lib/server/`, `age
 
 #### 2.2.1. Main flow and APIs
 
-A host joins through an invitation and either connects Google Calendar or manually registers their own calendar. The host reviews suggested meeting windows, modes, locations and travel buffers, confirms the settings, and shares a link. A guest who is not a CalTalk member creates one request without an account, corrects the summary, chooses a feasible time and agrees to the current proposal. A member guest can use scheduling preferences saved through an earlier AI conversation to guide the choice of a time, then reviews and agrees to the exact proposal. The authenticated host reviews that version and confirms it separately. Only then does a worker recheck feasibility and complete the booking. A changed proposal requires new decisions.
+A host creates an account or signs in without an invitation and either connects Google Calendar or manually registers their own calendar. The host reviews suggested meeting windows, modes, locations and travel buffers, confirms the settings, and shares a link. A guest who is not a CalTalk member creates one request without an account, corrects the summary, chooses a feasible time and agrees to the current proposal. A member guest can use scheduling preferences saved through an earlier AI conversation to guide the choice of a time, then reviews and agrees to the exact proposal. The authenticated host reviews that version and confirms it separately. Only then does a worker recheck feasibility and complete the booking. A changed proposal requires new decisions.
 
 Request states are `Gathering details` → `Negotiating` → `Awaiting host approval` → `Booking pending` → `Booked`. Revision returns to negotiation; `Declined`, `Withdrawn` and `Expired` close an open request.
 
@@ -108,7 +108,7 @@ These are logical target records, not the current SQL schema. UUIDs identify rec
 
 | Record | Main fields and relationships |
 |---|---|
-| `Host` | `id`, unique `handle`, admission status; owns rules, requests and agent grants. |
+| `Host` | `id`, unique `handle`, confirmed setup state; owns rules, requests and agent grants. |
 | `HostRules` | `host_id`, version, IANA time zone and confirmed constraints. |
 | `CalendarGrant` | Optional Google connection for host or guest request, encrypted credential reference and status; guest consent grants availability reads only. |
 | `ManualCalendarEntry` | Host, time interval, entry type and revision for a calendar maintained inside CalTalk. |
@@ -121,7 +121,7 @@ These are logical target records, not the current SQL schema. UUIDs identify rec
 | `PrivateNote` / `DeliveryOutbox` | Booking and host linkage for private notes; request, status and delivery key for notices. |
 | `AgentGrant` | Host, client, scope and revocation time. |
 
-`CALENDAR_GRANT` is needed only for Google access; an internal calendar uses the host's `ManualCalendarEntry` records. Guest Google access supplies availability only. A member's saved preferences are scoped to that account and used only for its own request. `PROPOSAL` and decision records are immutable. Shared-detail changes invalidate guest agreement and host approval; a changed calendar source, manual entries or private host exception invalidates host approval and requires re-evaluation. Host-private conversations and notes have their own access path; notes never appear in agent responses, guest views, reminders or invitations. Nonmember guest credentials are request-scoped, expire, and lose mutation authority on closure.
+`CALENDAR_GRANT` is needed only for Google access; an internal calendar uses the host's `ManualCalendarEntry` records. Guest Google access supplies availability only. A member's saved preferences are scoped to that account and used only for its own request. `PROPOSAL` and decision records are immutable. Shared-detail changes invalidate guest agreement and host approval; a changed calendar source, manual entries, time zone, meeting window, location, travel buffer or private host exception invalidates host approval and immediately re-evaluates affected open requests. If a shared detail changes or a proposed time is no longer feasible, the old proposal is withdrawn and the guest must agree to a new version before host approval. Host-private conversations and notes have their own access path; notes never appear in agent responses, guest views, reminders or invitations. Nonmember guest credentials are request-scoped, expire, and lose mutation authority on closure.
 
 #### 2.2.3. Voice input
 
@@ -141,7 +141,7 @@ The exact chosen interval is evaluated again immediately before booking. A faile
 
 The request revision, unique booking record and host reservation serialize concurrent decisions. For an internal calendar, one database transaction rechecks the current entries, creates a unique event and commits `Booked` together. For Google Calendar, a worker lease does not authorize another insert. After an uncertain provider response, the request stays `Booking pending`, retaining its frozen event ID and reservation. Recovery looks up that same event; an immediate lookup miss does not prove noncreation. A definitive pre-dispatch conflict returns the request to negotiation for a new proposal and decisions.
 
-The confirmed event in the chosen calendar source is the source for the protected receipt, calendar invitation and confirmation email. For an internal event, CalTalk generates the invitation from those same saved details. Delivery failure is tracked separately and cannot recreate the event. A lost nonmember guest link requires contact verification before a short-lived replacement credential is issued. Withdrawal or decline closes an open request; if a Google Calendar dispatch may have started, the result remains pending until reconciled. Reminders require opt-in and stop on opt-out.
+After an event is confirmed, CalTalk immediately checks the same host's open requests for overlapping selected proposals or candidate times. It removes those times, invalidates affected agreements or approvals, returns the requests to negotiation and notifies their requesters that the time is already booked without disclosing the private booking; notification failure is tracked separately. The confirmed event in the chosen calendar source is the source for the protected receipt, calendar invitation and confirmation email. For an internal event, CalTalk generates the invitation from those same saved details. Delivery failure is tracked separately and cannot recreate the event. A lost nonmember guest link requires contact verification before a short-lived replacement credential is issued. Withdrawal or decline closes an open request; if a Google Calendar dispatch may have started, the result remains pending until reconciled. Reminders require opt-in and stop on opt-out.
 
 #### 2.2.6. Implementation decisions and security
 
@@ -150,7 +150,7 @@ The confirmed event in the chosen calendar source is the source for the protecte
 | Concurrency | Lock the current request for decisions; compare revisions; commit state, audit and jobs together. Do not hold a transaction during provider calls. |
 | Idempotency | Persist one booking identity and source-specific event ID. Enforce a unique internal event per request; reconcile unknown Google writes before any new attempt. |
 | Availability caching | Do not use cached free/busy results as booking authority; re-read Google availability or lock current internal entries immediately before booking. |
-| Authorization | Check host admission, ownership, role, grant scope and revocation on every read, stream and command. MCP OAuth is distinct from Google consent and host approval. |
+| Authorization | Check host identity, ownership, role, grant scope and revocation on every read, stream and command; require completed setup before public availability or booking. MCP OAuth is distinct from Google consent and host approval. |
 | Data access | RLS restricts direct rows; privileged operations also enforce server-side resource checks. Separate host-private and guest projections. |
 | Secrets and retention | Keep keys out of source and client bundles. Encrypt Calendar credentials; hash continuation tokens. Do not log raw events, audio, codes or private notes. Set retention/deletion rules before launch. |
 | Accessible web UI | Use labeled keyboard controls, visible focus, screen-reader status and layouts at 200% zoom and 320/390/768/1440 px, targeting WCAG 2.2 AA. |

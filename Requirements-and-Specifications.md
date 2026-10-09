@@ -25,7 +25,7 @@
 
 ## 2. Project abstract
 
-CalTalk is an AI scheduling assistant for external one-to-one meetings, starting with startup founders and venture capital investors. It addresses the gap between a free calendar slot and a meeting both people can actually accept: purpose, priorities, location, travel, and changes during negotiation all matter. The host connects Google Calendar, sets scheduling boundaries, and shares a link. A guest can make a request without an account through a web conversation by typing or speaking. With the guest’s permission, a supported personal agent can instead apply preferences the guest saved in advance. CalTalk clarifies the request, finds feasible times without revealing private calendar details, and maintains one current proposal across the participants’ channels. The guest agrees to its exact details, and the authenticated host explicitly approves that same version. Before booking, CalTalk rechecks availability and travel, creates at most one calendar event, and shows Booked only after confirmation. The host retains a private assistant space and may add a private meeting note. Over time, CalTalk aims to become a trusted scheduling layer between different personal agents and part of everyday planning.
+CalTalk is an AI scheduling assistant for external one-to-one meetings, starting with startup founders and venture capital investors. It addresses the gap between a free calendar slot and a meeting both people can actually accept: purpose, priorities, location, travel, and changes during negotiation all matter. The host connects Google Calendar or enters availability in a CalTalk calendar, sets scheduling boundaries, and shares a link. A guest can make a request without an account through a web conversation by typing or speaking. With the guest’s permission, a supported personal agent can instead apply preferences the guest saved in advance. CalTalk clarifies the request, finds feasible times without revealing private calendar details, and maintains one current proposal across the participants’ channels. The guest agrees to its exact details, and the authenticated host explicitly approves that same version. Before booking, CalTalk rechecks availability and travel, creates at most one calendar event, and shows Booked only after confirmation. The host retains a private assistant space and may add a private meeting note. Over time, CalTalk aims to become a trusted scheduling layer between different personal agents and part of everyday planning.
 
 ## 3. Customers, problem, and product direction
 
@@ -36,7 +36,7 @@ CalTalk is an AI scheduling assistant for external one-to-one meetings, starting
 | Startup founder (host or requester) | Investor, advisor, recruiting, and partner meetings interrupt a changing workday. | Arrange external one-to-one meetings with less back-and-forth while protecting focus and travel time. |
 | VC investor (host or requester) | Frequent founder introductions and meetings across locations and time zones. | Delegate intake and negotiation but retain the final choice of whom to meet and when. |
 
-CalTalk initially targets startup founders and VC investors who mainly use desktop computers for work and use phones as a secondary device. The web experience remains responsive for setup and request review. Hosting is invite-only with a waitlist; guests can request meetings without creating an account.
+CalTalk initially targets startup founders and VC investors who mainly use desktop computers for work and use phones as a secondary device. The web experience remains responsive for setup and request review. Anyone can create a host account and complete setup; guests can request meetings without creating an account.
 
 These personas and their user stories suggest that a responsive web experience with a planned iMessage continuation path best fits their current scheduling habits. After user acceptance testing (UAT), we will use observed behavior and feedback to decide whether to add a dedicated mobile app or other channels, such as Slack and smartwatches.
 
@@ -67,21 +67,23 @@ CalTalk lets a meeting move between an account-free guest conversation and two d
 
 ## 5. Functional requirements as user stories
 
-The first release until iteration 2 focuses on one host and one external requester using Google Calendar, with a guest link, separately authorized personal agents, and booking controlled by the host.
+The first release until iteration 2 focuses on one host and one external requester using either Google Calendar or a calendar maintained in CalTalk, with a guest link, separately authorized personal agents, and booking controlled by the host.
 
 According to our initial plan, the essential implementation features are host setup, an account-free guest conversation with typed or spoken input, feasible-time negotiation, agreement and approval of the same proposal, safe Calendar booking, accurate status and recovery, private meeting notes, and a scoped handoff between different personal agents; the related user stories follow. All eight stories are mandatory for the final system.
 
-### U01 Host admission, Calendar setup, and private workspace
+### U01 Host sign-in, Calendar setup, and private workspace
 
-**Story:** As a founder or VC host, I want to confirm my calendars and scheduling rules before sharing a guest link, so that my AI assistant can handle requests without exposing or changing my private schedule unexpectedly.
+**Story:** As a founder or VC host, I want to choose a Calendar source and confirm my scheduling rules before sharing a guest link, so that my AI assistant can handle requests without exposing or changing my private schedule unexpectedly.
 
-- **Acceptance 1:** Given I have no host invitation, when I sign in, then I can join the waitlist but cannot activate hosting or publish a booking link.
+- **Acceptance 1:** Given I am a new user, when I create an account and sign in, then I can begin host setup without an invitation; a guest link becomes active only after I confirm a Calendar source and scheduling rules.
 
-- **Acceptance 2:** Given a valid invitation, when I sign in, authorize Google Calendar, select calendars, review suggested windows, meeting modes, locations, and travel buffers, and confirm the settings, then my private assistant opens and a guest link becomes available.
+- **Acceptance 2:** Given I am signed in, when I either authorize Google Calendar and select calendars or register availability manually in a CalTalk calendar, then review suggested windows, meeting modes, locations, and travel buffers and confirm the settings, my private assistant opens and a guest link becomes available.
 
-- **Acceptance 3:** Given setup is interrupted or Calendar access is denied or revoked, when I return, then confirmed settings remain available, the affected step asks me to reconnect or correct it, and the link cannot offer unverified availability.
+- **Acceptance 3:** Given setup is interrupted or Google Calendar access is denied or revoked, when I return, then confirmed settings remain available and I can reconnect Google or switch to manual Calendar entry; the link cannot offer availability until the selected source and rules are confirmed.
 
 - **Acceptance 4:** Given two guest requests, when I open my assistant, then separate request cards open separate private reviews; Calendar and Settings remain available through compact controls.
+
+- **Acceptance 5:** Given open requests after I confirm setup, when I change the selected Calendar source, a manual Calendar entry, time zone, meeting window, location, travel buffer, or private host exception, then affected open requests are re-evaluated against the new revision and any prior host approval is invalidated. If a shared proposal detail changes or the proposed time is no longer feasible, the old proposal is withdrawn and the guest must agree to a new version before I can approve it.
 
 ### U02 Account-free guest request and protected continuation
 
@@ -111,7 +113,7 @@ According to our initial plan, the essential implementation features are host se
 
 **Story:** As a guest, I want options that fit the known calendars and travel constraints, so that I can choose a real meeting time without seeing the host’s private events.
 
-- **Acceptance 1:** Given a complete request, when the assistant searches, then it removes host conflicts, confirmed buffers, and in-person times without enough travel before and after the meeting; an authorized guest calendar may also remove guest conflicts.
+- **Acceptance 1:** Given a complete request, when the assistant searches, then it removes host conflicts from the selected Google or CalTalk calendar, confirmed buffers, and in-person times without enough travel before and after the meeting; an authorized guest calendar may also remove guest conflicts.
 
 - **Acceptance 2:** Given I deny guest Calendar access, when I continue with manual availability, then the assistant does not claim my calendar is free and still applies the host’s authorized constraints.
 
@@ -135,13 +137,15 @@ According to our initial plan, the essential implementation features are host se
 
 **Story:** As a meeting participant, I want booking to follow a fresh availability check and create at most one event, so that conflicts and retries cannot produce an incorrect booking.
 
-- **Acceptance 1:** Given current guest agreement and explicit host approval for the same version, when the final Calendar and travel checks still pass, then one event is created and the request becomes Booked only after provider confirmation.
+- **Acceptance 1:** Given current guest agreement and explicit host approval for the same version, when the final Calendar and travel checks still pass, then one event is created in the selected Google or CalTalk calendar and the request becomes Booked only after that event is confirmed.
 
 - **Acceptance 2:** Given a new busy event, invalid route, changed rule, or changed proposal, when the final check runs, then no event is created and the request returns for renewed negotiation and decisions.
 
 - **Acceptance 3:** Given concurrent approvals or repeated Create requests, when the service processes them, then the service keeps one authoritative request state and creates at most one Calendar event.
 
 - **Acceptance 4:** Given a provider timeout with an unknown write outcome, when the service or a user retries, then the request shows Booking pending while the service checks for the original event; it never assumes failure or sends a false receipt.
+
+- **Acceptance 5:** Given a request becomes Booked, when another open request for the same host has an overlapping selected proposal or candidate time, then CalTalk immediately marks that time unavailable, invalidates any affected agreement or approval, updates the request for renewed negotiation, and notifies its requester that the time has already been booked without revealing the booked meeting's private details. A notification failure is tracked separately and does not change the confirmed booking.
 
 ### U07 Outcome, closure, and private meeting notes
 
@@ -197,7 +201,7 @@ We drafted the UI wireframes below. Our goal was a simple, intuitive interface.
 
 ![Host setup and private assistant wireframes](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-01/wireframes/host_pair.png)
 
-A1–B. On the public landing page, **Get early access** leads to the host waitlist and **I have an invitation** opens host sign-in. After identity verification, the host separately authorizes Calendar access, reviews scheduling rules, and presses **Confirm settings** before the guest link works. Each **Review** control opens only its own request card; private messages stay in the host space. An invalid invitation leads to the waitlist, while denied or revoked Calendar access leads to **Reconnect**.
+A1–B. On the public landing page, **Create account** begins ordinary host sign-up and **Sign in** opens host login. After identity verification, the host connects Google Calendar or adds availability to a CalTalk calendar, reviews scheduling rules, and presses **Confirm settings** before the guest link works. Denied or revoked Google access offers **Reconnect** or **Use manual Calendar**. Changing a confirmed Calendar source or rule re-evaluates affected open requests and clears stale host approvals. Each **Review** control opens only its own request card; private messages stay in the host space.
 
 ![Guest conversation and candidate time wireframes](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-01/wireframes/guest_pair.png)
 
@@ -205,4 +209,4 @@ C1–E. A guest opens one invitation link without an account and presses **Start
 
 ![Host proposal review and booking receipt wireframes](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-01/wireframes/decision_pair.png)
 
-F–H. The authenticated host opens a request card, reviews the current proposal, and separately confirms **Approve this version**. **Revise** requires fresh guest agreement; **Decline**, stale versions, and closed requests cannot proceed to booking. A conflict returns to negotiation, an uncertain write stays pending while its outcome is checked, and only a confirmed event produces the receipt. The manual meeting note is host-private.
+F–H. The authenticated host opens a request card, reviews the current proposal, and separately confirms **Approve this version**. **Revise** requires fresh guest agreement; **Decline**, stale versions, and closed requests cannot proceed to booking. A conflict returns to negotiation, an uncertain write stays pending while its outcome is checked, and only a confirmed event produces the receipt. After confirmation, overlapping open requests are refreshed and their requesters are told that the time is already booked, without seeing the private booking. The manual meeting note is host-private.
