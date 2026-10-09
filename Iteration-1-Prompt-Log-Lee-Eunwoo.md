@@ -1,22 +1,5 @@
 # Iteration 1 Prompt Log — Lee Eunwoo
 
-이은우 개인 기여 초안의 Claude Code·Codex 프롬프트 기록을 모두 옮겼다.
-
-### 8. Appendix: 전체 프롬프트 로그 (원문 그대로)
-
-- 범위 안 세션에서 사람이 보낸 메시지를 시간순으로 모두 실었다. 시각은 KST다.
-- 고친 것은 비밀·개인정보 두 군데뿐이다. 10-05 02:01의 OAuth client 파일명은 `[REDACTED: 비밀정보]`로, 10-05 11:21의 이메일 주소는 `[REDACTED: 개인정보]`로 원문에서 가렸다.
-
-| 세션 | 도구 | 작업 |
-|---|---|---|
-| `39500a33` | Claude Code | MVP 기획·구현 (로컬 mvp 리포) |
-| `f0c76a90` | Claude Code | MVP를 팀 리포 mvp/enu3379로 이식, PR #2 |
-| `01a1061b` | Codex Desktop | availability onboarding 문서·구현 |
-| `01a10777` | Codex Desktop | 세션 유실 문의 |
-| `32e9e881` | Claude Code | Codex 중단분 이어받기, Postgres 이식·배포, UX 수정 |
-| `913d3f9d` | Claude Code | feature·여정 분해 문서(transplant) |
-| `50d3ca4f` | Claude Code | ai-usage 도구, PR #8 |
-
 **[09-29 21:47] `39500a33` Claude Code · prompt**
 
 ```text
