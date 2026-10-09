@@ -1,4 +1,4 @@
-# CalTalk Design Documentation
+# Design Documentation
 
 **Version:** 1.0
 
