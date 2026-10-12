@@ -1,3 +1,106 @@
+## 2026-10-12
+
+**회의록**
+
+**v2026-10-12: Iteration 2 kickoff 회의**
+
+**Agenda**
+
+**Iter 2 requirement**
+
+- further implement your project, develop its key features, and systematically **test **your implementation.
+- By the end of this iteration, your team is expected to have made substantial progress on the implementation, tested the key functionalities of your system, and updated your project documentation and schedule to reflect your current progress and decisions.
+
+**현재까지 구현된 기능**
+
+- Prototype UI design
+- Google log in Auth
+- basic AI chat flow
+- schedule reservation
+
+**Iter 2 구현 목표**
+
+- (1) UI modification ⇒ 은우
+    - **첫화면**
+    - 전체 페이지 디자인 시스템  및 ux flow
+
+    
+
+- (2) 게스트 사이드 화면 ⇒ 해성 
+    - registered user/ un-registered 각각의 UI UX
+    - 디자인 확정 되기 전이라도 flow만 정립하라.
+    - UI 되는거 기다리지 마라! 그냥 독립적으로 가.
+
+    
+
+- **(3) chat flow UX refinement ⇒ 도현**
+    - 채팅플로우 UX
+        - 지금 온보딩 할 때 챗봇이 너무 잡다한 대화를 많이 해서, 간결하게 만들 수 있을 것 같음.
+
+⇒ 수업에서 원하는 건 여기까지겠으나, 그 이상을 만들어야 할 것이다. 그래서 아래를 준비해보자.
+
+- (4) CLI/MCP 
+- (5) CI/CD + before merge check / git flow test/
+- (6) iMessage & Email api
+
+**Iter 2 Testing schedule**
+
+- (7) QA (보고서도 내야함) 
+    - linear (tool 이름) 
+    - QA sheet 작성
+
+    supabase test / rls (security management)
+
+- User test
+    - iter 2 끝날 때 
+
+**작업 방식 논의**
+
+- FrontEnd/BackEnd 분리 VS feature 별 구현
+    - 피처 별로 하되, 각 부문 책임자를 둔다
+- 깃플로우로 진행
+
+**Migration management**
+
+- supabase 폴더에 schema 폴더 → rule
+    - 변경하려면 스키마 폴더 내용을 먼저 변경하고 나서 migration file을 만들고 나서 migration 해야 함
+
+**기타 논의**
+
+- 어떤 모델을?
+    - 일단 좋은걸로 해놓고 다음 iteration에서 경량화
+- main과 dev
+    - dev를 막 바꾸는 브랜치로 쓴다
+- vercel 공유해서 사용할 방법 → 찾아보기
+- iteration 3에서 해야 할 일
+    - 모델 경량화
+    - 보안 이슈
+    - 초대제에서 개편
+- 성능 높은 모델로(2~3단계 넘겨서) 계획을 짜서 성능 낮은 모델에게 일을 짜갈라서 시킨다
+    - 6 sol 로 계획
+    - github mcp chat에 물려서 웹버전으로 하면 토큰 절약 가능
+
+---
+
+**Action Plan**
+
+**구현 분배 및 이번주 목표**
+
+다음주 월요일 13시 회의까지,
+
+- 도현
+    - Chat flow UX refinement
+- 해성
+    - Guest side (2 cases)
+- 유진
+    - iteration 2 schedule management
+    - CI / CD 
+    - CLI / MCP
+    - QA sheet
+- 은우
+    - design system establishment
+    - UI/UX modification
+
 ## 2026-10-11
 
 **박도현**
