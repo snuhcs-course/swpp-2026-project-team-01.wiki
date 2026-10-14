@@ -1,3 +1,111 @@
+## 2026-10-14
+
+**회의록**
+
+**2026-10-14: midterm presentation preparation**
+
+**Agenda**
+
+**Midterm presentation**
+
+- 8분 발표 + 3분 질의응답
+
+발표자료는 아래 구성에 따라 작성해 주세요 (총 9–11장)
+
+- **Title & Concept: **팀 소개와 프로젝트 핵심 개념 (1p)
+- **Motivation & Competitive Landscape****: **해결하려는 문제, 타깃 사용자, 기존 서비스와의 차별점 (1p) `도현`
+- **Key Features****: **주요 사용 시나리오와 핵심 기능 (1p) `은우`
+- **Demo Video:** 현재 구현된 주요 기능의 시연 (1p) `은우`
+    - 월욜 기준으로 찍기
+- **System Architecture****: **전체 시스템 구조, 구성요소별 역할과 데이터 흐름 (1p) `해성 repo 땡겨와서 일단 이해하도록`
+- **Technical Depth****: **핵심 기술적 문제 한 가지, 해결 방식, 선택 근거와 현재 검증 결과 (1–2p) `유진`
+    - agent test framework 구축 및 검증 
+    - 토큰 사용 최적화 (안 좋은 모델 썼을 때~~) 
+    - 하네스 구축
+    - 테스트셋
+- **PM Summary: **팀원별 역할과 기여, 주요 이슈·PR 등 Git 활동 요약, 현재 진척도 (1p) `유진`
+- **Next Steps: **최종 결과물의 범위와 남은 구현 계획 (1p) `도현`
+- **AI-assisted Development Reflection: **AI 사용 방식(슬랫봇), Spec을 주는 방식, 생성 결과의 검토·검증 방식, 효과 및 한계 (1–2p) `해성 + slack bot들도 썼음 ~~ 넣기`
+
+- 토요일 밤 ~ 일요일 오전까지 : 이 PPT에 들어갈 텍스트 + 대본용 소스(부연설명)  
+
+**Competitive differentiation**
+
+[https://claude.ai/artifact/XgKGPTNa3gqAYqjhqNfzfN](https://claude.ai/artifact/XgKGPTNa3gqAYqjhqNfzfN)
+
+- imessage 기반
+- 음성채팅을 전화 플로우로 진행
+- 폰 버튼을 누르면 폰과 비서처럼 전화하고 아이메세지 
+- 조교님이 주신 것 중에 서비스를 안 하는 것들 
+- 하우위랑 스케즈만이 실질적 경쟁자
+    - 하우위는 게스트 사이드 경험이 일관적 (캘린들리 처럼 링크가 나와 전통적인 방식으로 예약하는 것) 
+    - 스케즈는 이메일이랑 부킹링크 있음 but context를 반영해주지 않아 리스케쥴링 시 번거로움 (호스트 사이즈가 미비)
+
+    ⇒ 하우위는 호스트 사이드에서만 편하고 스케즈는 게스트 사이드에서만 편하다
+
+    게스트에게도 경험이 편리해야 싸가지 없는 느낌이 없을텐데 
+
+**UI Feedback**
+
+**UAT Idea**
+
+- 타겟 유저 호스트들은 웹채팅이랑 아이메세지 only에서 뭘 선호할까?
+
+**Terminology**
+
+- 서비스명 findmetime으로 통일 
+
+**Host side galaxy case**
+
+- 1차 프로토타입은 아이폰 위주로 잡았다
+
+**As AI agent router**
+
+- calendly for agent로 positioning
+- 메일이 아니라 mcp 이용해서 바로 채팅해서 일정 잡도록
+    - 우리 서비스에 저장된 데이터와 소통 
+    - preference hiding을 위해 llm 사용
+- 호스트랑 게스트의 봇에 대한 신뢰도 차이 문제
+
+    
+
+**Logo & Favicon & chat 프사**
+
+- 은우님 여친 (파비콘은 svg)
+    - moonie 등 캐릭터를 레퍼런스로
+- 로고는 캘리그라피처럼
+
+**Action Plan**
+
+- 도현
+    - sol로 리펙토링 (~목)
+    - 중간 발표: Motivation & Competitive Landscape / Next Steps (~일 오전)
+    - 중간 발표 PPT 초안 제작 (~일)
+    - Chat flow refinement (~월 오전)
+
+    
+
+- 해성
+    - 중간 발표: System Architecture & AI-assisted Development Reflection (~토)
+    - Guest side (2 cases) 구현 (~월 오전)
+
+    
+
+- 유진
+    - 중간 발표: Technical Depth & PM Summary (~토)
+    - CI / CD (~월 오전)
+    - CLI / MCP (~월 오전)
+    - QA sheet (~월 오전)
+    - 중간 발표 PPT 수정 (~월)
+
+    
+
+- 은우
+    - 중간 발표: Key Features (~토)
+    - 데모 영상 촬영 (~월)
+    - design system establishment (~월 오전)
+    - UI/UX modification (~월 오전)
+
 ## 2026-10-13
 
 **박도현**
