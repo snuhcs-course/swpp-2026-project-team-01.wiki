@@ -1,3 +1,104 @@
+## 2026-10-19
+
+**회의록**
+
+**2026-10-19: Iteration 2 중간 회의**
+
+**Agenda**
+
+**깃헙 문제 해결**
+
+- 
+
+**지난주 진행 상황 보고**
+
+- ui 피드백
+
+**iMessage 유저 사이드별 플로우 확립**
+
+- web/agent/email
+- 아스트라 개발 문서 참고
+- 
+
+**중간발표 피피티 피드백**
+
+- 영상은 목업과 가라 문자로 치자 → 은우 영상
+- 피피티 → 
+
+**스펙문서에 대한 합의**
+
+- web
+- imessage
+- email: 예약 확정 시 초대장 및 초대장 디자인 / 
+- 내 agent에게 연결할 cli/mcp/
+
+- host side
+    - 아이메세지 인증 QA 
+    - MCP & CLI //목요일까지 유진, 금요일까지 은우
+    - 대시보드
+        - 프레퍼런스 설정 화면 → 은우
+        - 웹채팅 형식의 메인 화면 → 유진
+            - 개인 성향을 고려해서 
+    - 
+
+- 이메일 디자인 → 주말에
+
+- cli 
+- email
+- imessage
+- 
+
+- guest side ⇒ `해성`
+- channel: email (mirroring)
+
+- 도현: 클로드 돌리기
+- 나머지: 두개씩 잡아서 스펙 검토 및 수정 → 구현 후 QA
+- 스펙 문서에서 오류 찾기
+- 스펙대로 구현되지 않은 코드 찾기
+- QA 및 UX refinement 
+
+**agent testing 자동화?**
+
+→ iter 3~4 사이
+
+- 도커 설정
+- 음성 인식
+- 백로그 기록
+
+**Action Plan**
+
+**오늘 피피티**
+
+- github issues template 만들기 → 유진
+    - 이번 이터레이션에 이런 피처 제안 다음 이터레이션으로 무조건 넘긴다
+    - 백로그
+    - 다음 이터레이션 뭐할지를 백로그로 결정 
+    - 리니어 
+
+**개발 작업**
+
+**보고서 작성 (~ 금) ⇒ 은우 취합 후 제출**
+
+- **Requirements & Specifications (PDF)**
+
+    → 도현
+
+- **Design Documents (PDF)**
+
+    → 도현
+
+- **Testing Documentation (PDF)**
+
+    → 유진
+
+- **Project Schedule (XLSX) + 데모 영상**
+
+    → 은우
+
+- **AI Collaboration Report (PDF)**
+
+    → 해성
+
 ## 2026-10-18
 
 **이은우**
