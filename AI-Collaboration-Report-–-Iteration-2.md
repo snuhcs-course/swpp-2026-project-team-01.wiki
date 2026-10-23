@@ -20,7 +20,7 @@ Full team-member prompt records: [Iteration 2 Prompt Log](https://github.com/snu
 - [Choi Haeseong P092](https://github.com/snuhcs-course/swpp-2026-project-team-01/wiki/Iteration-2-Prompt-Log-Choi-Haeseong): “vitest alias가 Windows에서 실패하는 원인을 조사하고, 고칠 방법을 제안해줘. 아직 커밋은 하지 마.”
 - [Park Dohyeon P240](https://github.com/snuhcs-course/swpp-2026-project-team-01/wiki/Iteration-2-Prompt-Log-Park-Dohyeon): “Guest-side experience should be 1) chat-native 2) continuous as well.”
 - [Lee Eunwoo P252](https://github.com/snuhcs-course/swpp-2026-project-team-01/wiki/Iteration-2-Prompt-Log-Lee-Eunwoo): “supabase 로그인 새로 해볼게. dodo의 워크스페이스에 접근해야하는걸로 알아.”
-- [Cho Yujin](https://github.com/snuhcs-course/swpp-2026-project-team-01/wiki/Iteration-2-Prompt-Log-Cho-Yujin): not entered yet.
+- [Cho Yujin](https://github.com/snuhcs-course/swpp-2026-project-team-01/wiki/Iteration-2-Prompt-Log-Cho-Yujin)
 
 ## 3. What AI Did Well
 
