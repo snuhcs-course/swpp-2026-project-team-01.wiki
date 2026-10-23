@@ -1,4 +1,4 @@
-# Find Me a Time Testing Documentation
+# Testing Documentation
 
 Service Name: Find me a Time
 
