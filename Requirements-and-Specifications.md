@@ -3,7 +3,7 @@
 
 **Service Name:** Find Me a Time ([findmeatime.com](https://findmeatime.com))
 
-**Version:** 1.1  
+**Version:** 2.0  
 **Last updated on:** 2026-10-23
 
 ## Contents
@@ -22,8 +22,8 @@ This page summarizes the team's product documents for course review. The [one-pa
 
 | Version | Date | Key changes |
 | --- | --- | --- |
-| 1 | 2026-10-09 | Initial version |
-| 1.1 | 2026-10-23 | Aligned with the current product documents: product name, Google-only calendar, channels, stories U01–U09, competitor matrix, measurable requirements and current screens |
+| 1.0 | 2026-10-09 | Initial version |
+| 2.0 | 2026-10-23 | Aligned with the current product documents: product name, Google-only calendar, channels, stories U01–U09, competitor matrix, measurable requirements and current screens |
 
 ## 2. Project abstract
 

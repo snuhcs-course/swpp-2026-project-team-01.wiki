@@ -1,7 +1,7 @@
 # Testing Documentation
 
 - Service Name: Find Me a Time
-- Version: 1.1
+- Version: 1.0
 - Last updated on: 2026-10-23
 
 ## Contents
@@ -18,7 +18,6 @@
 | Version | Date | Key changes |
 |---|---|---|
 | 1.0 | 2026-10-23 | Initial version |
-| 1.1 | 2026-10-23 | Report results from CI on `main`, add the AgentMail stand-in, and align the UAT stories with Requirements and Specifications 1.1 |
 
 ## 2. Test responsibility and schedule
 

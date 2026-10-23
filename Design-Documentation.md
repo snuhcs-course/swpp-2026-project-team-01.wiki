@@ -1,6 +1,6 @@
 # Design Documentation
 
-**Version:** 1.1
+**Version:** 2.0
 
 **Last updated on:** 2026-10-23
 
@@ -28,7 +28,7 @@
 | Version | Date | Key changes |
 |---|---|---|
 | 1.0 | 2026-10-09 | Initial Version |
-| 1.1 | 2026-10-23 | Aligned with the implemented system on `main`: Find Me a Time naming, Google-only calendars, account-free requesters, email/MCP/CLI channels, the real modules, tables and patterns; removed the manual calendar, member preferences, voice input, private notes, reminders and the Expo prototype |
+| 2.0 | 2026-10-23 | Aligned with the implemented system on `main`: Find Me a Time naming, Google-only calendars, account-free requesters, email/MCP/CLI channels, the real modules, tables and patterns; removed the manual calendar, member preferences, voice input, private notes, reminders and the Expo prototype |
 
 ## 2. System design
 
