@@ -1,10 +1,8 @@
 # Testing Documentation
 
-Service Name: Find me a Time
-
-Version: 1.0
-
-Last updated on: 2026-10-23
+- Service Name: Find me a Time
+- Version: 1.0
+- Last updated on: 2026-10-23
 
 ## Contents
 
