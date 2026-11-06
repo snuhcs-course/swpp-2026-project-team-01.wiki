@@ -14,7 +14,7 @@ Tools used: Claude Code (`claude-opus-5-5`; subagents `claude-sonnet-5-5`) and O
 
 ## 2. Prompt History
 
-The available member input histories are on the separate [Iteration 3 Prompt Log](https://github.com/snuhcs-course/swpp-2026-project-team-01/wiki/Iteration-3-Prompt-Log), with source-specific coverage notes and privacy placeholders. The fourth member's log is pending. Yujin's page is a requested selection, so the linked set is not an unfiltered history of every AI interaction.
+The four members' available input histories are on the separate [Iteration 3 Prompt Log](https://github.com/snuhcs-course/swpp-2026-project-team-01/wiki/Iteration-3-Prompt-Log), with source-specific coverage notes and privacy placeholders. This report narrative is being revised to incorporate Haeseong's evidence. Yujin's page is a requested selection, so the linked set is not an unfiltered history of every AI interaction.
 
 ## 3. What AI Did Well
 
