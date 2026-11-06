@@ -2,9 +2,7 @@
 
 2026-10-24 ~ 2026-11-06
 
-Written by: Cho Yujin | Contributors so far: Park Dohyeon, Lee Eunwoo
-
-*Interim report: three members' evidence has been reviewed. Choi Haeseong's source is pending and will be added to this page and the prompt log.*
+Written by: Cho Yujin | Contributors so far: Park Dohyeon, Lee Eunwoo, Choi Haeseong
 
 Tools used: Claude Code (`claude-opus-5-5`; subagents `claude-sonnet-5-5`) and OpenAI Codex (`gpt-6-sol`, `gpt-6.1-sol`, `gpt-6.1-terra`).
 
