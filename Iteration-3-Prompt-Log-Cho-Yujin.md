@@ -1,6 +1,6 @@
 # Iteration 3 Prompt Log — Cho Yujin
 
-2026-10-24 to 2026-11-06, Asia/Seoul. These are the input prompts included in Cho Yujin's individual evidence file. See that file's coverage and exclusions before treating this as a complete account of AI use. Privacy placeholders are retained.
+2026-10-24 to 2026-11-06, Asia/Seoul. These 48 inputs are a user-requested selection from three accessible local Codex sessions. Unrelated writing, first implementation requests, and 33 additional specified entries were omitted; P-number gaps are intentional. The sessions began outside the repository, so the Session Exporter selected them only when run against their recorded work areas. Cloud, other-device, and inaccessible histories are not covered.
 
 ## Complete chronological input-prompt log (within the requested filter)
 

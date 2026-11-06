@@ -1,6 +1,6 @@
 # Iteration 3 Prompt Log — Lee Eunwoo
 
-2026-10-24 to 2026-11-06, Asia/Seoul. These are the input prompts included in Lee Eunwoo's individual evidence file. See that file's coverage and exclusions before treating this as a complete account of AI use. Privacy placeholders are retained.
+2026-10-24 to 2026-11-06, Asia/Seoul. These 312 inputs came from accessible local Claude Code and Codex records in 25 sessions. Personal non-project work, automated guardian and subagent threads, and system-injected text were excluded. Privacy placeholders are retained. ChatGPT web or app-only histories, Codex Cloud, Claude remote sessions, and other inaccessible records are not covered.
 
 ## Complete Chronological Input-Prompt Log
 

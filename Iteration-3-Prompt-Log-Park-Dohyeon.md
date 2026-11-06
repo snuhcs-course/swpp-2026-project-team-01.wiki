@@ -1,6 +1,6 @@
 # Iteration 3 Prompt Log — Park Dohyeon
 
-2026-10-24 to 2026-11-06, Asia/Seoul. These are the input prompts included in Park Dohyeon's individual evidence file. See that file's coverage and exclusions before treating this as a complete account of AI use. Privacy placeholders are retained.
+2026-10-24 to 2026-11-06, Asia/Seoul. These 301 inputs were recovered from 41 local Claude Code sessions and two Codex sessions. Session Exporter redactions and noted removals of app-injected text are retained. The final export ZIP was not completed, and web, cloud, and other-device histories are not covered. The last day was reviewed only up to the collection time, about 18:30 KST.
 
 # Chronological input-prompt log
 
