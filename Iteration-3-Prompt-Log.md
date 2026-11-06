@@ -4,7 +4,7 @@ This page links the input-prompt records used for the [AI Collaboration Report �
 
 - [Park Dohyeon — 301 prompts](https://github.com/snuhcs-course/swpp-2026-project-team-01/wiki/Iteration-3-Prompt-Log-Park-Dohyeon)
 - [Lee Eunwoo — 312 prompts](https://github.com/snuhcs-course/swpp-2026-project-team-01/wiki/Iteration-3-Prompt-Log-Lee-Eunwoo)
-- [Cho Yujin — 48 selected prompts](https://github.com/snuhcs-course/swpp-2026-project-team-01/wiki/Iteration-3-Prompt-Log-Cho-Yujin). This is a user-requested selection; unrelated writing, first implementation requests, and additional specified entries were excluded. Original P-numbers remain, so gaps are intentional.
+- [Cho Yujin — 48 prompts](https://github.com/snuhcs-course/swpp-2026-project-team-01/wiki/Iteration-3-Prompt-Log-Cho-Yujin)
 - Choi Haeseong — source pending.
 
 The 661 linked prompts are complete only within each member's stated accessible sources and selection rules. Cloud or app-only histories may be inaccessible; do not interpret this index as a complete record of every AI interaction in the iteration. `~` and `[REDACTED:…]` are privacy placeholders.
