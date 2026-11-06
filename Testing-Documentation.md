@@ -1,7 +1,7 @@
 # Testing Documentation
 
 - Service Name: Find Me a Time
-- Version: 1.1
+- Version: 3
 - Last updated on: 2026-11-06
 
 ## Contents
@@ -18,7 +18,7 @@
 
 | Version | Date | Key changes |
 |---|---|---|
-| 1.1 | 2026-11-06 | Iteration 3: unit and integration results on `main`; two frozen AI evaluation sets (42 cases) with pre-declared criteria, results and failure analysis; frozen UAT stories; heuristic evaluation summary |
+| 3 | 2026-11-06 | Iteration 3: unit and integration results on `main`; two frozen AI evaluation sets (42 cases) with pre-declared criteria, results and failure analysis; frozen UAT stories; heuristic evaluation summary |
 | 1.0 | 2026-10-23 | Initial version |
 
 **Status at the end of Iteration 3.** CI passes on `main` with 711 unit, 175 database, 902 integration and 79 browser tests. The AI module is evaluated with two frozen sets of 42 cases in total (25 guest, 17 host), each declared with its pass criteria in a commit before its first official run. The guest defense set meets all six criteria after one prompt change, and the host approval set meets all five criteria in both of its runs. Code coverage is still not measured.
@@ -307,7 +307,7 @@ In Iteration 4, record each story's pass/fail result, date, tester, environment,
 
 Alpha testing: Recruit approximately six participants from the course who are outside the team and conduct observed sessions in a controlled setting. Participants perform representative U02, U04, U05, and U06 tasks in host and requester roles, followed by free exploration. Observers record task completion, the host's decision on the first proposal, exchanges to mutual agreement, misunderstandings, system errors, a 1–5 discomfort rating, and the reason for that rating. Use test calendars when a task requires a booking. Fix serious safety, privacy, and duplicate-booking defects and repeat the affected tasks before beta release.
 
-Beta testing: Recruit at least six startup founders and six VC investors who frequently conduct external meetings. Participants use their own devices and accounts for approximately one week without on-site guidance from the team. Until Google verifies the app's Calendar scopes, each participant's Google account must be added as a test user before they can sign in. Record the start date, deployment URL, release tag, commit, recruitment method, and testing period. Measure confirmed, declined, withdrawn, and unresolved requests; first-proposal host acceptance; scheduling exchanges; elapsed time to booking; travel conflicts; and renegotiation after booking.
+Beta testing: Recruit startup founders and VC investors who frequently conduct external meetings, as many as the team can reach through its own network. Participants use their own devices and accounts for approximately one week without on-site guidance from the team. Until Google verifies the app's Calendar scopes, each participant's Google account must be added as a test user before they can sign in. Record the start date, deployment URL, release tag, commit, recruitment method, and testing period. Measure confirmed, declined, withdrawn, and unresolved requests; first-proposal host acceptance; scheduling exchanges; elapsed time to booking; travel conflicts; and renegotiation after booking.
 
 Collect feedback through a short post-task survey and interviews, and track bugs in the issue tracker. Prioritize booking, authorization, and private-data disclosure issues; link each fix to a reproduction case and regression test. Use the participants' discomfort ratings as the primary measure. If automatic emotion scoring is used, treat it as a supplementary analysis after defining consent, privacy handling, and the evaluator's suitability.
 
