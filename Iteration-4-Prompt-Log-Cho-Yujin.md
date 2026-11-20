@@ -1,14 +1,6 @@
 # Iteration 4 Prompt Log — Cho Yujin
 
-November 7–20, 2026 (Asia/Seoul). This page preserves the chronological human prompt entries and their tool and session metadata. Long pasted material is omitted; private links and contact details are redacted. The original prompt numbers remain unchanged.
-
-### 001 · 2026-11-12T13:59:20+09:00 · Codex Desktop · gpt-6-sol
-
-Session `01a1ce1f-946c-7931-a356-cd32b9c3eed4` · input event 1 · record `msg_01a1ce1f-eb69-7dc3-80df-86af10e67900`
-
-~~~~~~text
-다시 프로젝트를 구현하자 현재 메인의 최신 내용을 받아와서, 이슈의 버그를 고칠거야.
-~~~~~~
+November 7–20, 2026 (Asia/Seoul). This page contains 126 selected chronological human prompt entries and their tool and session metadata. Long pasted material is omitted; private links and contact details are redacted. The original prompt numbers remain unchanged.
 
 ### 002 · 2026-11-12T14:01:09+09:00 · Codex Desktop · gpt-6-sol
 
@@ -170,14 +162,6 @@ Session `01a1d9aa-6882-77f0-a491-dc3eb1fde6ec` · input event 14 · record `msg_
 지금 삼십분 내로 내야 하니까 imagassage chat preview는 다음에 만들자. 이 구성 좋은 것 같아. 포톤, 텔레그랩, 왓츠앱으로 잘 연결되도록만 신경써줘. 이제 문서화에 반영하고 구현해줘
 ~~~~~~
 
-### 022 · 2026-11-14T20:18:17+09:00 · Codex Desktop · gpt-6-sol
-
-Session `01a1d9bf-e4bf-71b3-a19d-a223de06b046` · input event 2 · record `msg_01a1d9c7-90a8-7ce0-a1e9-8c9c14bca89b`
-
-~~~~~~text
-유액스 라이팅은 영어로,,
-~~~~~~
-
 ### 023 · 2026-11-14T20:21:42+09:00 · Codex Desktop · gpt-6-sol
 
 Session `01a1d9bf-e4bf-71b3-a19d-a223de06b046` · input event 3 · record `msg_01a1d9ca-b54f-7362-af86-b17864b551b0`
@@ -273,22 +257,6 @@ Session `01a1d9aa-6882-77f0-a491-dc3eb1fde6ec` · input event 16 · record `msg_
 
 ~~~~~~text
 이거 데이터베이스 체크가 실패라는데 원인이 뭘까
-~~~~~~
-
-### 035 · 2026-11-15T11:10:41+09:00 · Codex Desktop · gpt-6-sol
-
-Session `01a1d9bf-e4bf-71b3-a19d-a223de06b046` · input event 14 · record `msg_01a1dcf8-9539-77b1-adc7-e9deb7d8b976`
-
-~~~~~~text
-또 막혔어
-~~~~~~
-
-### 036 · 2026-11-15T11:10:42+09:00 · Codex Desktop · gpt-6-sol
-
-Session `01a1d9bf-e4bf-71b3-a19d-a223de06b046` · input event 15 · record `msg_01a1dcf8-9c6e-7892-81d2-edf376f3543f`
-
-~~~~~~text
-또
 ~~~~~~
 
 ### 037 · 2026-11-15T11:14:49+09:00 · Codex Desktop · gpt-6-sol
@@ -403,14 +371,6 @@ Session `01a1df33-49a1-7261-a871-9227e0de5480` · input event 13 · record `msg_
 우리 하던거 구현해서 올리면 돼
 ~~~~~~
 
-### 051 · 2026-11-15T22:55:38+09:00 · Codex Desktop · gpt-6-sol
-
-Session `01a1df33-49a1-7261-a871-9227e0de5480` · input event 14 · record `msg_01a1df7d-fef2-7f02-811e-4df0bd689498`
-
-~~~~~~text
-데이터베이스 체크가 실패했대
-~~~~~~
-
 ### 052 · 2026-11-15T23:27:39+09:00 · Codex Desktop · gpt-6-sol
 
 Session `01a1df9b-4697-7c33-a1f5-2e1792fcc2fc` · input event 1 · record `msg_01a1df9b-4e34-73f1-bcc8-f99d3bd8e8be`
@@ -433,14 +393,6 @@ Session `01a1df9b-4697-7c33-a1f5-2e1792fcc2fc` · input event 3 · record `msg_0
 
 ~~~~~~text
 sent에서도 waiting for host가 아니라 승인을 기다림 뭐 이런 걸로
-~~~~~~
-
-### 055 · 2026-11-15T23:36:15+09:00 · Codex Desktop · gpt-6-sol
-
-Session `01a1df9b-4697-7c33-a1f5-2e1792fcc2fc` · input event 4 · record `msg_01a1dfa3-2dab-7470-b421-c70c10a6f96d`
-
-~~~~~~text
-아니 난 늬앙스만 말한거고 ux writing은 영어로 해야지
 ~~~~~~
 
 ### 056 · 2026-11-15T23:36:47+09:00 · Codex Desktop · gpt-6-sol
@@ -507,14 +459,6 @@ Session `01a1df9b-4697-7c33-a1f5-2e1792fcc2fc` · input event 12 · record `msg_
 이 작업 이어서 진행해줘. 그리고 궁금한건 이미 로그인한 계정이 게스트 화면에서 `Continue without Google`로 진행해도, -> 이런 현상이 왜 발생하는 거야
 ~~~~~~
 
-### 064 · 2026-11-16T00:22:16+09:00 · Codex Desktop · gpt-6-sol
-
-Session `01a1df9b-4697-7c33-a1f5-2e1792fcc2fc` · input event 13 · record `msg_01a1dfcd-4d36-7c02-b1bd-9e5beac6de2b`
-
-~~~~~~text
-응 해당 브랜치에서 메인으로 풀리퀘스트를 올려줘
-~~~~~~
-
 ### 065 · 2026-11-16T13:47:36+09:00 · Codex Desktop · gpt-6-sol
 
 Session `01a1e2ae-9390-7db2-b3b6-e133d2df1f3f` · input event 1 · record `msg_01a1e2ae-9b29-71d2-bd33-ae2e827f9145`
@@ -522,22 +466,6 @@ Session `01a1e2ae-9390-7db2-b3b6-e133d2df1f3f` · input event 1 · record `msg_0
 ~~~~~~text
 우리 서비스의 ui적 문제점 두가지를 고치려고 해 fix/minor 브랜치를 파서 먼저 이것을 해결하자. 우리는 온보딩 세팅을 이제 third party app으로만 하려고 했는데 지금 햄버거바에서 셋업 메뉴를 누르면 기성 온보딩 화면이 나와버려. 이 셋업 메뉴를 없애줘. 기성 온보딩 화면은 ux 정책을 롤백할 수도 있으니 코드를 지우진 말고, 유저 화면에서의 연결만 없애줘.
 <image name=[Image #1] path="~/Desktop/스크린샷 2026-11-16 오후 1.45.18.png"></image>
-~~~~~~
-
-### 066 · 2026-11-16T13:49:03+09:00 · Codex Desktop · gpt-6-sol
-
-Session `01a1e2ae-9390-7db2-b3b6-e133d2df1f3f` · input event 2 · record `msg_01a1e2af-f04e-7881-9456-79317380fda4`
-
-~~~~~~text
-우선 이거 풀리퀘 올려줘 간단한 거니까 이슈 너무 장황하게 쓰지 말고 간단하게만 써서
-~~~~~~
-
-### 067 · 2026-11-16T13:51:18+09:00 · Codex Desktop · gpt-6-sol
-
-Session `01a1e2ae-9390-7db2-b3b6-e133d2df1f3f` · input event 3 · record `msg_01a1e2b1-fead-7320-93e3-ef1d9ed54f8b`
-
-~~~~~~text
-이슈는 영어로 써야지 한줄로만 써줘
 ~~~~~~
 
 ### 068 · 2026-11-16T13:53:20+09:00 · Codex Desktop · gpt-6-sol
@@ -632,14 +560,6 @@ Session `01a1e2ae-9390-7db2-b3b6-e133d2df1f3f` · input event 11 · record `msg_
 아니 내가 햇어
 ~~~~~~
 
-### 079 · 2026-11-16T14:27:40+09:00 · Codex Desktop · gpt-6-luna
-
-Session `01a1e2c1-25d2-7c23-873b-4383de6b173d` · input event 4 · record `msg_01a1e2d3-4b30-7d03-a305-608a2de5eb40`
-
-~~~~~~text
-이 풀리퀘가 풀리퀘 테스트를 실패했대
-~~~~~~
-
 ### 080 · 2026-11-16T14:27:42+09:00 · Codex Desktop · gpt-6-luna
 
 Session `01a1e2c1-25d2-7c23-873b-4383de6b173d` · input event 5 · record `msg_01a1e2d3-5329-7fc1-8d9c-d9f4529c6491`
@@ -665,14 +585,6 @@ Session `01a1e2c1-25d2-7c23-873b-4383de6b173d` · input event 7 · record `msg_0
 
 ~~~~~~text
 이거 뭐냐면 호스트가 최초로 구글 로그인 하면 보이는 third party connection 화면이야
-~~~~~~
-
-### 083 · 2026-11-16T14:38:38+09:00 · Codex Desktop · gpt-6-luna
-
-Session `01a1e2c1-25d2-7c23-873b-4383de6b173d` · input event 8 · record `msg_01a1e2dd-56b1-7880-bd28-b4af7d46fb54`
-
-~~~~~~text
-이거 수정한 것을 별도의 풀리퀘로 올려줘
 ~~~~~~
 
 ### 084 · 2026-11-16T14:56:35+09:00 · Codex Desktop · gpt-6-sol
@@ -707,14 +619,6 @@ Session `01a1e2ae-9390-7db2-b3b6-e133d2df1f3f` · input event 15 · record `msg_
 
 ~~~~~~text
 Setting 타이틀 밑의 작은 설명은 빼줘. 나머지는 좋으니 그대로 반영해서 구현하고, 풀리퀘 올려줘
-~~~~~~
-
-### 088 · 2026-11-16T15:03:01+09:00 · Codex Desktop · gpt-6-sol
-
-Session `01a1e2ae-9390-7db2-b3b6-e133d2df1f3f` · input event 16 · record `msg_01a1e2f3-a6e3-76d0-8e50-c4e67078a403`
-
-~~~~~~text
-탈퇴는 처리 경로 없으면 우선 디자인만 올려줘. 15분 내로 머지해야 하니가
 ~~~~~~
 
 ### 089 · 2026-11-16T15:30:40+09:00 · Codex Desktop · gpt-6-sol
@@ -836,14 +740,6 @@ Session `01a1ed22-e8a4-7931-98b2-c37f7c5fc17b` · input event 10 · record `msg_
 your request is waiting for the host's approval nothing is booked yet we'll email the host;s decision to\~ -> 이거 넘 구린 것 같은데 nothing booked yet 을 빼고 호스트가 동의하는 즉시 이메일을 보내드리겠습니다. If you link your imessage or telegram, you can get updates there too. 이런 느낌으로 ux writing을 다시 해줘. 여기 적힌대로 문장 유지하지 말고 문장들 다 바꿔도돼
 ~~~~~~
 
-### 103 · 2026-11-18T14:57:02+09:00 · Codex Desktop · gpt-6.1-sol
-
-Session `01a1ed22-e8a4-7931-98b2-c37f7c5fc17b` · input event 11 · record `msg_01a1ed3a-e4fa-7f83-8596-351fa3046d65`
-
-~~~~~~text
-그것보다는 더 공식적인 말투로,,,
-~~~~~~
-
 ### 104 · 2026-11-18T14:57:48+09:00 · Codex Desktop · gpt-6.1-sol
 
 Session `01a1ed22-e8a4-7931-98b2-c37f7c5fc17b` · input event 12 · record `msg_01a1ed3b-9a8e-7360-980c-9281287f61c3`
@@ -915,14 +811,6 @@ Session `01a1ed22-e8a4-7931-98b2-c37f7c5fc17b` · input event 20 · record `msg_
 
 ~~~~~~text
 좋아 그렇게 바꿔줘
-~~~~~~
-
-### 113 · 2026-11-18T15:08:38+09:00 · Codex Desktop · gpt-6.1-sol
-
-Session `01a1ed22-e8a4-7931-98b2-c37f7c5fc17b` · input event 21 · record `msg_01a1ed45-8501-7ea2-89ba-bcf4f87b542a`
-
-~~~~~~text
-좋아 그럼 이것들을 풀리퀘스트로 올려줘
 ~~~~~~
 
 ### 114 · 2026-11-18T15:22:12+09:00 · Codex Desktop · gpt-6-luna
@@ -1040,14 +928,6 @@ Session `01a1f263-b1f8-7a22-869d-97c162b199da` · input event 7 · record `msg_0
 그리고 아코디언을 접은 상태에 맨 오른쪽에 뜨는 waiting for requester, needs your decision과 같은 문구도 모든 경우의 수와 그게 뜨는 경우를 정리해줘
 ~~~~~~
 
-### 127 · 2026-11-19T15:22:58+09:00 · Codex Desktop · gpt-6-sol
-
-Session `01a1f263-b1f8-7a22-869d-97c162b199da` · input event 10 · record `msg_01a1f278-ff24-7a11-9425-8d73449904f6`
-
-~~~~~~text
-프로토타입 사이트 열려니까 안 열린다는데
-~~~~~~
-
 ### 128 · 2026-11-19T15:24:23+09:00 · Codex Desktop · gpt-6-sol
 
 Session `01a1f263-b1f8-7a22-869d-97c162b199da` · input event 11 · record `msg_01a1f27a-4cb8-79f0-a560-5bdd8deaa0ea`
@@ -1112,14 +992,6 @@ Session `01a1f263-b1f8-7a22-869d-97c162b199da` · input event 19 · record `msg_
 현재 개별 화면에는 제안 카드 외에도 변경 제안·규칙 검토·예약 진행 카드가 있어, 그 단계에서는 **“Checking the time”**, **“Share these changes?”**, **“Booking in progress”** 같은 별도 제목과 안내가 나옵니다 이것들도 어떻게 뜨는지 알려줘 여기 텍스트로. 그리고 지금까지 ux writing 바꾸라고 한건 다 실구현에 반영했지?
 ~~~~~~
 
-### 136 · 2026-11-19T15:35:08+09:00 · Codex Desktop · gpt-6-sol
-
-Session `01a1f263-b1f8-7a22-869d-97c162b199da` · input event 20 · record `msg_01a1f284-24d9-7903-99a8-12c9983d293d`
-
-~~~~~~text
-이거 3시 50분까지 구현까지 해서 올려야하는데 너무 검토하지말고 빠르게 올려줘
-~~~~~~
-
 ### 137 · 2026-11-19T15:35:46+09:00 · Codex Desktop · gpt-6-sol
 
 Session `01a1f263-b1f8-7a22-869d-97c162b199da` · input event 21 · record `msg_01a1f284-b964-7bd1-a8b6-77ffc9f1f2c8`
@@ -1168,12 +1040,4 @@ Session `01a1f263-b1f8-7a22-869d-97c162b199da` · input event 27 · record `msg_
 
 ~~~~~~text
 [OMITTED: long pasted material]
-~~~~~~
-
-### 143 · 2026-11-19T15:59:27+09:00 · Codex Desktop · gpt-6-sol
-
-Session `01a1f263-b1f8-7a22-869d-97c162b199da` · input event 28 · record `msg_01a1f29a-67f3-7b52-9497-5cbb69dab51e`
-
-~~~~~~text
-응 지금 파일 두개 컨플릭 났는데 그거 다 해결해줘
 ~~~~~~

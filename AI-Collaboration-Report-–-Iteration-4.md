@@ -14,7 +14,7 @@ For MCP, we worked on a flow in which a person connects Find Me a Time to their 
 
 ## 2. Prompt History and Collaboration Process
 
-Four team members entered 759 prompts during the iteration. The separate [Iteration 4 Prompt Log](https://github.com/snuhcs-course/swpp-2026-project-team-01/wiki/Iteration-4-Prompt-Log) links their individual chronological records. The examples below show where our instructions changed the direction of the work.
+The linked records contain 742 prompts from four team members. The separate [Iteration 4 Prompt Log](https://github.com/snuhcs-course/swpp-2026-project-team-01/wiki/Iteration-4-Prompt-Log) links their individual chronological records. The examples below show where our instructions changed the direction of the work.
 
 For the calendar dashboard, we asked for a prototype that displayed existing Google Calendar events and meetings arranged through our service in different colors. For the requests page, we first asked to see sent and received requests together, then adjusted the meaning and visual contrast of their labels after viewing the design.
 
