@@ -1,6 +1,6 @@
 # AI Collaboration Report – Iteration 4
 
-Period: November 7–20, 2026
+Period: November 7–20
 
 Tools used: Claude Code (`claude-opus-5-5`, `claude-sonnet-5-5`, `claude-fable-5-2`) and Codex Desktop/CLI (`gpt-6-sol`, `gpt-6-luna`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6.2-sol`)
 
