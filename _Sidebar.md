@@ -3,6 +3,7 @@
 - [[Home]]
 - [[Requirements-and-Specifications]]
 - [[Testing-Documentation]]
+- [[Beta-Testing-Plan]]
 - [[Daily-Standup-Meeting]]
 - [[Design-Documentation]]
 - [[AI Collaboration Report – Iteration 1]]
