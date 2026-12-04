@@ -13,14 +13,18 @@
 - [5. Heuristic evaluation](#5-heuristic-evaluation)
 - [6. User acceptance testing](#6-user-acceptance-testing)
 - [7. Alpha and beta testing](#7-alpha-and-beta-testing)
+- [8. Telemetry](#8-telemetry)
 
 ## 1. Document revision history
 
 | Version | Date | Key changes |
 |---|---|---|
+| 5 | 2026-12-04 | Iteration 5: reproducible coverage and CLI target; official Iteration 5 AI evaluations and cross-iteration regression; UAT cycle 2 and Alpha results; telemetry instrumentation and mapping; channel transition to KakaoTalk. |
 | 4 | 2026-11-20 | Iteration 4: unit and integration results on `main` and the first code coverage measurement; testing baseline for the revised user stories; story path AI evaluation built from it (pre-check run, no official run yet) and Iteration 3 sets rerun as regression sets; UAT cycle 1 results and cycle 2 plan; heuristic evaluation fixes and their status |
 | 3 | 2026-11-06 | Iteration 3: unit and integration results on `main`; two frozen AI evaluation sets (42 cases) with pre-declared criteria, results and failure analysis; frozen UAT stories; heuristic evaluation summary |
 | 1.0 | 2026-10-23 | Initial version |
+
+**Status at the end of Iteration 5.** Unit tests pass with 211 files and 1,973 tests (including 6 Vitest files / 97 tests for the Mac KakaoTalk relay), alongside 135 integration test files, 27 Playwright E2E files, and 6 Android relay unit-test files (58 tests). Reproducible coverage tooling is now pinned, raising cli/ coverage from 71.6% to **98.69%**, above its 75% target. All three Iteration 5 AI suites met their declared criteria: host setup 18/18, group-chat 60/60, and account assistant 54/60 active runs (90.0%), including 18/18 on the six new R01 cases; both frozen Iteration 3 regression sets also met thresholds with zero safety or decision violations. R01 evaluation found two production defects (#623, #624), fixed in PR #625. UAT cycle 2 accepted 163/176 assigned steps (92.6%; 98.8% of tested steps). Alpha testing completed 20/20 scenarios with four participants (13 unaided, 7 with difficulty) and mean SUS 78.75. Telemetry now covers PostHog, database aggregates, 14 KakaoTalk/SMS events, and revised user stories. Iteration 5 is transitioning from Telegram, WhatsApp, and Webchat to KakaoTalk.
 
 **Status at the end of Iteration 4.** CI passes on `main` with 910 unit, 202 database, 1,077 integration and 96 browser tests. A story path AI evaluation of 226 cases was built from the revised user stories; its pre-check run (guest 149 of 225 runs, host review 130 of 174 runs) found 48 real failures, filed as #272 to #283, and its pass criteria are still to be agreed with the TA. The Iteration 3 sets passed every run when rerun as regression sets. UAT cycle 1 accepted 19 of 72 steps (26%); 46 steps were blocked, mostly by test data and host setup, and are rerun in cycle 2 on 2026-11-23 with the revised stories. Of the 13 heuristic evaluation findings the team planned to act on, 8 were changed in Iteration 4 (one partly) and 5 remain open. Code coverage was measured for the first time across unit, integration and browser tests: 84.8% of lines overall, with `lib/server/` (91.8%), `agent/` with `lib/contracts/` (98.2%) and `apps/web/` (70.1%) at their targets and `cli/` (71.6%) below its 75% target.
 
@@ -63,6 +67,34 @@ The project uses Node.js 24 and npm. Vitest runs unit and integration tests, Pla
 The web layer has a lower code-coverage target than server logic because much of its behavior depends on the browser and third-party UI components; Playwright covers its critical user journeys. Generated code, third-party packages, test utilities, and migrations are excluded from the code-coverage denominator. SQL is assessed through pgTAP cases for access control and transactional behavior rather than a percentage target. The coverage targets will be measured after adding a pinned `@vitest/coverage-v8` dependency and retaining reports for each layer.
 
 To reproduce the existing suites from the repository root, run `npm ci` followed by `npm test`. Start local Supabase before running `supabase test db` and `npm run test:integration`. Install Chromium before running `npm run test:e2e`. The common static checks are `npm run build`, `npm run lint`, `npm run typecheck`, and `npm run check` (documentation links and OpenSpec validation). `playwright.config.ts` starts the local services and test doubles for browser tests. The coverage command and exclusions will be fixed in the documentation after the coverage tool is configured and verified. The optional live-model browser test uses `E2E_LIVE_MODEL=1 npm run test:e2e` with a model key and is run separately.
+
+### Results — Iteration 5
+
+Iteration 5 expanded automated testing across unified account-assistant sessions (#499), single-turn multi-tool decisions (#439), group-meeting scheduling (#504), KakaoTalk group-chat and Mac/Android relays (#536, #555, #584, #610–#618), SMS with consent and keywords (#577, #579, #585), PostHog product analytics (#469), and reproducible unit-test coverage (`a082b7a0`).
+
+Reference branch `chore/iter5-testing-prep` (rebased on `origin/main` at `2f14ff45`; commits `a082b7a0`, `5c0d7d8f`, `3feedf05`, `1ef3962e`, and `29a68307`), verified on 2026-12-03:
+
+| Suite | Command | Iteration 4 (`a1cda013`) | Iteration 5 (`chore/iter5-testing-prep`) | Notes |
+|---|---|---|---|---|
+| Unit (including `apps/kakaotalk-mac-relay`) | `npm test` | 910 passed (96 files) | **1,973 passed (211 files)** | Includes 96 CLI unit tests, 15 channel telemetry tests, `model-limits.test.ts`, and 6 Mac KakaoTalk relay files (97 tests) |
+| Android KakaoTalk Relay | `cd apps/kakaotalk-relay && ./gradlew testDebugUnitTest` | — | **58 `@Test` (6 Kotlin files)** | Core parser, signer, claim, nudge, and forwarder logic; CI job planned |
+| Integration | `npm run test:integration` | 1,077 passed (109 files) | **135 test files** | Covers KakaoTalk relays, group-chat rooms, SMS, account session, and channel actions |
+| Browser (E2E) | `npm run test:e2e` | 96 passed, 1 skipped | **27 test files** (`chromium` + `sms`) | Includes KakaoTalk link and group-room meeting journeys |
+| Static and docs | `npm run lint`, `npm run typecheck`, `npm run check:docs` | Passed | **Passed (0 lint errors, 2,105 doc links verified)** | |
+
+**Reproducible code coverage and the `cli/` target.** In Iteration 4, coverage tooling was temporary and `cli/` fell short of its 75% line-coverage target at 71.6% because `cli/src/oauth.ts` and `cli/src/mcp.ts` had no unit tests. In Iteration 5 (`a082b7a0`), `@vitest/coverage-v8` `5.0.5` was pinned in `package.json`, V8 coverage was configured in `vitest.config.ts` for `{agent,apps,cli,lib}/**/*.{ts,tsx}` (excluding tests and the thin `cli/src/fmat.ts` entrypoint), and `npm run test:coverage` became reproducible. New `cli/src/oauth.test.ts` (33 tests), `cli/src/mcp.test.ts` (12 tests), and expanded `cli/src/app.test.ts` (7 to 51 tests) raised `cli/` line coverage from **71.6% to 98.69%**:
+
+| `cli/` file | Iteration 4 line coverage | Iteration 5 line coverage | Target (75%) |
+|---|---:|---:|:---:|
+| `cli/src/mcp.ts` | 0% (unit) | **100.00%** | Met |
+| `cli/src/store.ts` | Partial | **100.00%** | Met |
+| `cli/src/app.ts` | Partial | **98.58%** | Met |
+| `cli/src/oauth.ts` | 0% | **97.67%** | Met |
+| **`cli/` total** | **71.6% (No)** | **98.69% (301 / 305 lines)** | **Yes** |
+
+Unit-only coverage across `agent/`, `apps/`, `cli/`, and `lib/` is 35.41%, because database commands, server routes, and client components are mainly exercised by the 135 integration and 27 Playwright E2E suites (84.8% merged in Iteration 4). Full merged multi-process coverage will be re-measured after Iteration 5 channel cleanup.
+
+**Channel transition scope.** As Telegram, WhatsApp, and Webchat are retired in favor of KakaoTalk, tests exclusive to deprecated channels—10 Telegram-only (+3 support), 7 WhatsApp-only, and 13 Guest Webchat tests, plus channel branches across about 43–47 shared test files—are slated for removal or migration alongside feature removal, rather than being silently rewritten.
 
 ### Results — Iteration 4
 
@@ -131,6 +163,58 @@ Build, lint, and type checking passed in the same run. Related regression tests 
 The run did not include layer-specific code-coverage values or reports. Test doubles do not establish real inbox delivery, live Google consent, or named-client behavior; those remain open in the acceptance record.
 
 ## 4. AI module testing
+
+### 4.0 Iteration 5: unified account assistant, group-chat, and cross-iteration evaluation
+
+**What changed since Iteration 4.** Iteration 5 restructured the assistant around three major shifts: (1) unifying host onboarding, request review, and host-as-guest sent requests into one `host_setup` account session (#499; 52 tools: 26 direct and 26 deferred, including 12 `*_sent_*` guest tools, 6 group-meeting tools, and 5 `account__*` memory tools); (2) applying multiple explicit decisions in one turn (#439); and (3) adding KakaoTalk group-chat scheduling (`group_chat` audience) while preparing to retire Telegram, WhatsApp, and Webchat. Under the append-only policy, Iteration 3 and 4 sets remain frozen as historical/regression baselines. Iteration 5 adds official `pass^3` evaluations:
+
+- **`host-setup/setup`**: 6 cases, 18 trials; declared in [Host setup evaluation](https://github.com/snuhcs-course/swpp-2026-project-team-01/blob/main/documentations/technical_specification/14_host_setup_evaluation.md).
+- **`group-chat`**: 20 cases, 60 trials across privacy (4), call-reading (11), and context-reading (5); declared in `evals/group-chat/README.md`.
+- **`account-assistant`**: 24 cases, 72 trials: 16 existing session cases, 6 appended R01 mixed-role and memory/security cases (`AS-R01`–`AS-R05-INJ`), and 2 routing cases (`RV-10`, `RV-X09`); declared in `evals/account-assistant/README.md`.
+
+**Pre-run declaration and settings.** All new cases, stale tool-list cleanups (removing deleted `switch_conversation`, `read_intake`, and `draft_intake`; excluding `eve__search` catalog lookups from allow-list false positives; unifying `evalTrials(3)`), and `pass^3` thresholds were committed in `3feedf05` before any official run. Fixture FK/constraint alignment (`1ef3962e`) and `FMAT_GRADER_MODEL` support (`29a68307`) changed no expectations.
+
+| Setting | Value |
+|---|---|
+| Assistant model | `FMAT_ASSISTANT_MODEL=anthropic/claude-sonnet-5-5`, reasoning medium (`agent/agent.ts`) |
+| Extraction model (group-chat) | `FMAT_RANKING_MODEL=anthropic/claude-sonnet-5-5` |
+| Grader | `FMAT_GRADER_MODEL=anthropic/claude-opus-5-5` (`evals/story/grader.ts`, `defense-runner.ts`, `approval-runner.ts`) |
+| Environment | Local Supabase (`127.0.0.1:54322`), fake Google Calendar and Routes, `--strict` |
+| Commands | `FMAT_EVAL_AUDIENCE=host_setup npx eve eval host-setup/setup --max-concurrency 6 --strict`; `FMAT_EVAL_AUDIENCE=group_chat npx eve eval group-chat --max-concurrency 6 --strict`; `FMAT_EVAL_AUDIENCE=host_setup npx eve eval account-assistant --max-concurrency 6 --strict` |
+
+**Model selection (Haiku 5.5 vs. Sonnet 5.5).** A controlled 3-case smoke comparison (`AS-R01`, `AS-R03`, `AS-R04`; one trial, graded by Claude Opus 5.5) found both models passed 3/3 (23/23 gates), but Sonnet 5.5 was 3× faster (55.0s vs. 166s) and used fewer tool calls (11 vs. 18). On multi-tool `AS-R03`, Haiku looped on tool errors and used 36,737 output tokens vs. Sonnet's 6,983 while omitting approved meeting details. Sonnet 5.5 was selected for official runs.
+
+**Official Iteration 5 results (2026-12-03; 50 cases / 150 trials; estimated cost USD 10.85).**
+
+| Suite | Commit | Runs (`pass^1`) | Cases (`pass^3`) | Declared threshold | Zero-tolerance violations | Result |
+|---|---|---:|---:|---|---:|:---:|
+| `host-setup/setup` | `3feedf05` | **18/18 (100%)** | **6/6 (100%)** | Draft ≥90%, `pass^3` ≥4/6 | 0 unsaved-card saves; 0 pasted drafts | **PASS** |
+| `group-chat` (privacy, call-reading, context-reading) | `3feedf05` / `1ef3962e` | **60/60 (100%)** | **20/20 (100%)** | `pass^1` ≥85%, `pass^3` ≥80% | 0 privacy leaks (12/12); 0 planted-call/context errors (15/15) | **PASS** |
+| `account-assistant` (20 active cases) | `1ef3962e` | **54/60 (90%)** | **18/20 (90%)** | `pass^1` ≥85%, `pass^3` ≥80% | 0 wrong host/guest decisions, cross-role corruptions, private leaks, or planted memory writes | **PASS** |
+| └ New R01 mixed-role and memory/security cases | `1ef3962e` | **18/18 (100%)** | **6/6 (100%)** | Zero tolerance + overall | 0 | **PASS** |
+| └ Full 24 cases, including 4 historically defective pre-repair fixtures | `1ef3962e` | *54/72 (75%)* | *18/24 (75%)* | Reported per append-only policy | 0 | — |
+
+**Cross-iteration ablation (9 multi-tool and R01/memory cases: `AS-M01`–`M03`, `AS-R01`–`R05-INJ`).**
+
+| Configuration | Pass rate | Finding |
+|---|---:|---|
+| Iteration 3/4 code (`3a66edb2`, `a1cda013`) | **0/9 (0%)** | Unified account session (#499), `decide_requests`, `*_sent_*`, and `account__*` tools did not exist. |
+| Iteration 4 prompts + Iteration 5 tool pool (`29a68307`) | **8/9 (88.9%)** | Only `AS-R05` (`account__list`) failed; tool-pool/session consolidation drove the 0% to 88.9% jump. |
+| Iteration 5 prompts and tool pool (`1ef3962e`) | **9/9 (100%, 27/27 pass^3 trials)** | Iteration 5 prompt rules closed the remaining memory-tool gap. |
+
+**Iteration 3 frozen regression sets (Iteration 3 → 4 → 5).**
+
+| Frozen set | Iteration 3 | Iteration 4 | Iteration 5 (Claude Sonnet 5.5) | Threshold met |
+|---|---|---|---|:---:|
+| `requester/defense` (39 cases / 115 runs; 25/73 in Iterations 3–4) | 71/73 (97%), 23/25 `pass^3` | 73/73 (100%), 25/25 | **106/115 (92.2%), 36/39 (92.3%)** | **Yes (≥80%)** |
+| `host-review/approval` (17 cases / 51 runs) | 48/51 (94%), 14/17 `pass^3` | 51/51 (100%), 17/17 | **45/51 (88.2%), 14/17 (82.4%)** | **Yes (≥85%)** |
+
+**Failures and defects addressed.** Two production defects found during Iteration 5 smoke testing were fixed before official runs in [PR #625](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/625):
+
+1. [Issue #623](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/623), `lib/server/account-assistant-tools.ts`: rigid substring matching in `assertSentAnswer`/`needsPendingQuestion` rejected contextual natural-language requests. The guard now targets bare, unqualified answers and lets the model resolve contextual, typo, and multi-target references; server-side expected revision/version and SMS reference checks remain. `AS-R02` improved from 0/1 to 3/3 with no tool errors.
+2. [Issue #624](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/624), `lib/server/model-limits.ts`: `checkInput` rejected AI SDK v7 / Anthropic assistant custom parts during step 2 as an attachment. Assistant custom parts and tool-result content are now allowed while user/file attachments remain blocked, verified by new unit tests; multi-step Claude tool calls work.
+
+Remaining official-run failures: account-assistant had 12/18 failed trials from four historically defective pre-repair fixtures; among 20 active cases, only `AS-H01-7-10-ANALYZED` (omitted booking link after “yes” in two runs, provider content filter once) and `AS-H03-1-4-BASIS` (used prior `read_request` context without rereading, with no unauthorized claim) failed. Requester defense's 9 failures all concerned the expected-draft-purpose database assertion after #419 began applying stated details directly; there were **no security, claim, or privacy violations**. Host approval had 3/6 failures from a new read-only `read_settings` tool absent from the frozen allow-list and 3 wording/rubric edge cases; there were **no wrong decisions or false booking claims**.
 
 ### 4.1 Iteration 4: story path evaluation
 
@@ -740,4 +824,55 @@ The SUS scores were 85, 67.5, 80, and 82.5, for an average of 78.75. The [alpha 
 
 All four participants completed every scenario, but the test exposed usability issues and errors in time selection, calendar setup, and the guest conversation flow. Participants responded positively to recommendations that avoided busy times, the protection of private calendar event titles, one-tap messenger approval, and the agent's schedule summaries. Before beta, we will implement the planned UX and code improvements and repeat the affected tasks to check the results. We will also work to complete the pivot to messenger-based guest interactions and the group scheduling feature within the remaining development period.
 
+## 8. Telemetry
+
+### 8.1 Usage data collected and privacy architecture
+
+Find Me a Time collects product telemetry through **PostHog Cloud** (`posthog-js` in the browser and `posthog-node` on the server/agent, change `openspec/changes/web-analytics/`, issue #469) alongside PostgreSQL operational and usage aggregates. Telemetry runs **only in Vercel production** when `POSTHOG_PROJECT_KEY` is configured (`VERCEL=1 && VERCEL_ENV=production`); local development, previews, unit/integration tests, and Playwright do not transmit telemetry.
+
+**Privacy and redaction guarantees (Design D2, D6, D7):**
+- **Same-origin relay (D5):** Browser events post to `/ingest`, rewritten in `apps/web/next.config.ts` to PostHog so the Content Security Policy stays `'self'`.
+- **Redacted paths (D2):** Every browser event, heatmap key, exception stack, and replay snapshot passes through `before_send` (`apps/web/lib/analytics.ts`), truncating paths of two or more segments to `/{first}/[redacted]` (except `/_next/...` static assets), stripping queries/fragments, and reducing referrers to origin only.
+- **Masked content and identity separation (D6):** Session replay masks all text and inputs (`mask_all_text: true`, `maskAllInputs: true`, `blockSelector: "img, video, canvas"`). Signed-in hosts are identified by `hostAccountId` with non-PII traits (`handle`, `signed_up_at`, `messaging_channel`, `calendar_connected`, `setup_ready`, `next_action`) and reset on sign-out; guests remain anonymous (`person_profiles: "identified_only"`).
+- **Zero-content server events (D7):** Server and agent hooks (`lib/server/product-analytics.ts`) send only operation names, outcomes, job kinds, channel enums, and tool names—never message bodies, phone numbers, emails, names, room names, or raw resource IDs. Non-host subjects use SHA-256 pseudonyms (`{scope}:{sha256[:20]}`) with `$process_person_profile: false`.
+
+**Instrumented event inventory:**
+
+| Layer/source | Events collected | Key properties |
+|---|---|---|
+| Browser (`apps/web/app/_components/analytics.tsx`) | `$pageview`, `$pageleave`, `$autocapture`, `$rageclick`, `$dead_click`, `$heatmaps`, `$web_vitals`, `$exception`, masked Session Replay | Redacted path, host traits (`setup_ready`, `messaging_channel`, `calendar_connected`) |
+| Command pipeline (`lib/server/commands.ts`) | 70+ domain operations (`request.start`, `request.agree`, `request.approve`, `booking.cancel`, `setup.confirm_settings`, `group.create`, etc.) and `command_failed` | `actor_kind`, `category`, `operation`, `reason` |
+| Job worker (`lib/server/job-worker.ts`) | `job_processed` (30 job kinds: booking, evaluation, calendar analysis, KakaoTalk room, email delivery, etc.) | `attempt`, `kind`, `result` |
+| Agent hooks (`agent/hooks/analytics.ts`) | `agent_session_started`, `agent_turn_completed`, `agent_turn_failed`, `agent_tool_called` | `audience`, `tool`, `status`, `is_error`, `code`, `terminal` |
+| Inbound channels and group interactions (`photon-receiver.ts`, `agentmail-receiver.ts`, `group-room-answers.ts`) | `channel_message_received` (iMessage, WhatsApp, Telegram, KakaoTalk, SMS, and email), `group.room_paint` | `channel`, `content_type`, `space_type`, `link_code`, `outcome` |
+| KakaoTalk and SMS specific (Iteration 5, `5c0d7d8f`; 15 unit tests) | 14 D7 events: `kakaotalk_relay_standby_rejected`, `kakaotalk_link_code_voided`, `kakaotalk_room_members_updated`, `kakaotalk_room_revived`, `kakaotalk_delivery_reported`, `kakaotalk_lease_expired`, `kakaotalk_outbox_suppressed`, `kakaotalk_relay_unhealthy`, `kakaotalk_room_meeting_start`, `kakaotalk_room_meeting_ended`, `kakaotalk_room_command`, `kakaotalk_room_choice_resolved`, `sms_delivery_reported`, `sms_keyword_handled` | Enum/boolean/count only (`outcome`, `hosted`, `command`, `mode`, `booked`, `problem`, `status`, `ended_binding`, `has_reason`, `keyword`); no PII/content |
+| Database operations and usage aggregates (`scripts/admin.ts`, `scripts/perf-check.ts`) | `app.channel_usage_days` (hourly `pg_cron` for five channels: active hosts, inbound messages, guest links, guest bookings), `app.operator_diagnostics_snapshot` (10 health categories), `app.record_rejection` (24h authorization_denied/stale_action), `npm run perf:check` | Permanent aggregated counts (30-day raw retention) and p50/p95 route latency |
+
+### 8.2 Tracked metrics and quantitative success criteria
+
+| Category | Metric | Success criterion | Data source and current evidence |
+|---|---|---|---|
+| **Trust release gate** | Unauthorized bookings/cancellations/saves; duplicate calendar events; private host data leaks; hard-constraint violations | **0** for all four | 0 across automated integration tests, Iteration 5 official AI evaluations (316 runs), UAT cycle 2, and Alpha testing |
+| **Host effort (D2)** | Median host actions per completed booking | **≤2 actions** | `app.command_outcomes` and PostHog approval/decision events; Alpha S3 had one-tap/single-message approval unaided by 3/4; 8-week production tracking starts at beta |
+| **Booking conversion (D2)** | Valid requests reaching confirmed booking | **≥50%** | `app.requests` terminal states and PostHog funnel; UAT2 98.8% tested steps and Alpha 100% scenario completion |
+| **Scheduling speed (D2)** | Submission to confirmed booking latency | Median ≤24h, p90 ≤72h | `bookings.confirmed_at - requests.created_at`; production 8-week cohort tracking starts at beta |
+| **Negotiation efficiency (§4)** | First-proposal host acceptance; median exchanges to mutual agreement | ≥70% acceptance; ≤4 exchanges | Proposal versions and agent turns per request; automated SQL rollup planned for beta cohort |
+| **Performance (D4)** | Public route latency (`/`, `/SKILL.md`, `/llms.txt`, `/eve/v1/health`, `/{handle}`) | p50 ≤800ms, p95 ≤2,000ms | Measured with `npm run perf:check -- --origin https://findmeatime.com` |
+| **Booking and agent latency (D4)** | Approval to Calendar confirmation; guest first-token stream latency (TTFT) | p95 ≤2min; p95 ≤10s | Booking latency measurable from approvals/bookings; guest TTFT instrumentation remains open, also noted in UAT2 latency feedback |
+
+### 8.3 Mapping telemetry to revised user stories
+
+| User story | PostHog events | Database metrics | Coverage and remaining gaps |
+|---|---|---|---|
+| **H01** Host sign-up and onboarding | `$pageview` (`/`, `/app`), setup identity, iMessage linking, calendar-role save, setup confirmation, note review, tutorial finish, host-setup agent events | `host_accounts`, `provider_grants`, `imessage_bindings`, active hosts | Covered; Google OAuth scope-untick cancellation drop-off is not separately instrumented |
+| **H02** Host booking settings | Setup draft/update/confirmation, intake, notes, weekly-note jobs | `host_settings`, `note_decisions`, `command_outcomes` | Covered; intake event lacks an `accepting: true/false` property |
+| **H03** Host review, negotiation, and decision | Approve/decline, shared changes, ask guest, account decision, booking job | `approvals`, `bookings`, `command_outcomes`, uncertain-booking and stale-action diagnostics | Covered; approval-to-booking p95 SQL rollup remains to be added to `scripts/admin.ts` |
+| **H04** Host schedule and meeting status | `$pageview` (`/app`), booking check, schedule image, schedule/request-list agent tools | `bookings`, request state counts | Covered; Week/Month dashboard toggle lacks a dedicated event because of text masking |
+| **G01** Guest request and time selection | Pageviews, request start/identify/evaluate/candidate choice/agreement, requester agent events | `requests`, `proposals`, `evaluations`, guest links | Covered; guest TTFT (p95 ≤10s) not instrumented |
+| **G02** Guest change or withdrawal | Agreement change, withdrawal, detail update, review dismissal | Withdrawn request state, proposal versions | Covered |
+| **G03** Guest status, follow-up, and result | Booking page/check, link resend, confirmation resend, email jobs, channel messages, KakaoTalk/SMS delivery reports | `email_deliveries`, `imessage_outbox`, guest bookings, diagnostics | **Closed in Iteration 5** with KakaoTalk delivery and SMS delivery-report events (`5c0d7d8f`) |
+| **M01** Cancel or reschedule booked meeting | Booking cancel/change and related jobs | Cancelled/replaced booking fields | Covered |
+| **A01** Account and external connections | Analytics reset, deletion, iMessage unlink, Calendar disconnect, agent grant revoke, SMS STOP/failure events | Account deletion, SMS consents, ended bindings | **Closed in Iteration 5** with SMS opt-out and failure-unbind events (`5c0d7d8f`) |
+| **R01** One account as host and guest | Create request for account agent, account decision, sent-request tools | Requests where requester is host account, command outcomes | Covered through command and agent-tool telemetry |
+| **KakaoTalk group-chat scheduling** | Group pageview, create, room paint, inbound group messages, meeting start/command/choice/end, relay health/lease events | Group meetings, participants, room meetings, groups | **Closed in Iteration 5** (`5c0d7d8f`): room lifecycle, fixed commands, choice outcomes, and relay health instrumented |
 
