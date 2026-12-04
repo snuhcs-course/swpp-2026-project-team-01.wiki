@@ -622,6 +622,31 @@ Collect feedback through a short post-task survey and interviews, and track bugs
 
 Iteration 5 results will record alpha dates, participant counts, issue severity, and issues or PRs fixed before beta. They will also record the beta release tag, testing period, participant count, quantitative outcomes, main qualitative findings, and issues or PRs fixed before the final release.
 
+### Alpha testing results (2026-11-04)
+
+Alpha testing was conducted on 2026-11-04 with four participants: Hyeonwoo Song (송현우), Yusang Yoon (윤유상), Jinyoung Park (박진영), and Josephine (조세핀). All four participants completed scenarios S1–S5.
+
+| Scenario | Completion | Findings |
+|---|---:|---|
+| S1 — Host setup | 4/4 completed; 2 with difficulty | iMessage linking did not proceed for one participant, who switched to Telegram. Another participant reported that calendar events added after onboarding were not reflected in the availability image. |
+| S2 — Guest request without an account | 4/4 completed; 3 with difficulty | Candidate times appeared to overlap, the submit button was hard to find, and time cards did not always appear. A time-change attempt also produced an error. One participant selected 12:15, but 12:00 was submitted. |
+| S3 — Host approval and booking | 4/4 completed; 1 with difficulty | One participant had difficulty approving a request in the messenger but completed the task. |
+| S4 — Request status and outcome | 4/4 completed | One participant did not recall the booking page or enabling Telegram updates, but successfully received a notice that the other participant had received the request. |
+| S5 — Review the overall schedule through the AI agent | 4/4 completed | All participants completed this scenario without difficulty. |
+
+The SUS scores were 85, 67.5, 80, and 82.5, for an average of 78.75. The [alpha testing sheet](https://docs.google.com/spreadsheets/d/1GzmcAA8nON5XBPE3jVOxt4alAWKSAJuh-AnLALJPT4k/edit?gid=735073528#gid=735073528) contains the participant worksheets and responses.
+
+| Type | Issues identified and feedback | Actions and status |
+|---|---|---|
+| Time selection and proposal | A participant selected 12:15, but 12:00 was submitted. The submit button was difficult to find. | We will reproduce the 12:15-to-12:00 mismatch to determine whether it is a bug or user error. We will make the submit button more visible and easier to recognize. |
+| Calendar setup | A participant reported that calendar events added after onboarding were not reflected in the availability image. Another thought the chat was stuck because they could not find the `Save calendars` button. | We will determine whether the calendar issue is a bug and fix it if so. We will also make the button and the next step clearer. |
+| Guest-side errors | A participant reported that time cards disappeared and then reappeared. | The guest-side logic and related code are tangled and appear to cause recurring bugs, so we will refactor them. The guest-only web-chat flow appears to confuse users, so we are shifting guest interactions to Photon-powered iMessage as well, allowing hosts and guests to communicate through messaging. |
+| iMessage linking | After choosing iMessage and sending the linking code, the web page remained at `Waiting`, so the participant switched to Telegram. The participant had omitted the final character of the approval code when copying it. | We will improve the linking experience so users do not make the same mistake when copying and pasting the code. |
+| Onboarding and interaction flow | Participants said the purpose of onboarding and the reason for asking about travel were unclear. One participant requested group scheduling for meetings with several people. Participants also found it confusing that guests chatted on the web while hosts used a messenger. | Group scheduling through KakaoTalk is a major goal for the remaining development period and is in progress. We are moving toward messenger-based conversations for both guests and hosts. We will explain more clearly how travel information is used when generating available slots. |
+
+All four participants completed every scenario, but the test exposed usability issues and errors in time selection, calendar setup, and the guest conversation flow. Participants responded positively to recommendations that avoided busy times, the protection of private calendar event titles, one-tap messenger approval, and the agent's schedule summaries. Before beta, we will implement the planned UX and code improvements and repeat the affected tasks to check the results. We will also work to complete the pivot to messenger-based guest interactions and the group scheduling feature within the remaining development period.
+
+
 ## 7. Heuristic evaluation
 
 ### Method
