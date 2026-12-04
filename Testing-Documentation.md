@@ -529,6 +529,69 @@ Cycle 2 runs the revised stories with a [revised UAT sheet](https://docs.google.
 
 Resend my booking link, an end time earlier than the start time, the second-phone check and agent setup through MCP are not in the cycle 2 sheet.
 
+### UAT cycle 2 analysis (Iteration 5)
+
+This report analyzes the results of UAT Cycle 2, conducted on November 23. Cycle 1 asked participants to test too many edge cases, which prevented them from finishing within the allotted time. For Cycle 2, we refocused the test on essential user experiences so participants could concentrate on the product's core workflows. Four participants took part: Yewon, Hojin, Taeho(TA), and Mingyu(TA).
+
+#### 1. Test scenarios, acceptance criteria, and results
+
+Each tester was assigned the same 44 steps across six stories. The sheet's **Expected Result** column states the step-level acceptance criterion. `A / R / NT` means Accepted / Rejected / Not Tested.
+
+| Story and scenario | Acceptance criterion summarized from the sheet | A / R / NT | Analysis |
+|---|---|---:|---|
+| H01 — Host sign-up and onboarding | Sign in, link a messaging identity, connect Calendar, confirm settings, and publish a booking link only after setup. | 49 / 1 / 2 | Hojin's sign-in failed. Mingyu(TA) did not run two checks. |
+| H03 — Host review, negotiation, and decision | Review a request, decide on the current proposal, and confirm the resulting calendar event. | 27 / 0 / 1 | Mingyu(TA) did not check the final Google Calendar event; the other recorded steps passed. |
+| H04 — Host schedule and meeting status | Show the host's schedule and request or booking status. | 24 / 0 / 0 | All four testers passed every step, suggesting no major issue with schedule and status viewing. |
+| G01 — Guest request and time selection | Start a request, make an explicit Calendar choice, find feasible times, and select one to form a proposal. | 38 / 1 / 1 | Hojin could not select a time and did not complete the following step. Yewon and Hojin also reported that the Calendar choice appeared to be skipped. |
+| G02 — Guest change or withdrawal | Reopen an agreed request and change or withdraw it before booking. | 16 / 0 / 4 | Hojin did not complete four later steps within the session and reported that the Change controls were missing. |
+| G03 — Guest status, follow-up, and result | View the request's current state and continue after the host responds. | 9 / 0 / 3 | Hojin did not complete three steps within the session. |
+
+Across **176 assigned observations**, the sheet records **163 Accepted, 2 Rejected, and 11 Not Tested**. The acceptance rate is **92.6% of assigned steps** (163/176) or **98.8% of executed steps** (163/165). All four testers passed every host schedule and status step, suggesting no major issue in that scenario. The host review flow also passed all 27 steps that were run. Hojin appears not to have completed every assigned step because of the session's time limit.
+
+Detailed results are available in the [Cycle 2 UAT sheet](https://docs.google.com/spreadsheets/d/1Ap8JleT9A8LEmaZk7zR819NQiKGtphOAtadWu4MuDwo/edit?usp=sharing).
+
+#### 2. Failure cases and key findings
+
+| Type | All relevant observations | Finding and response |
+|---|---|---|
+| Service availability | Hojin H01-1 was Rejected/Severe when sign-in failed because Photon reached its free-tier usage limit. The team resolved the limit immediately after Hojin reported it, enabling him to log in and continue testing. | The team purchased one month of paid Photon service to prevent the same login limit during beta testing. |
+| Time search and downstream state | Hojin G01-4 moved to **Apply these details?** instead of asking a missing question; G01-6 showed two nearby times without **Choose this time** but was marked Accepted; G01-9 was Rejected/Severe because the control was still absent. G02-1 lacked the expected agreed-time/Change view. G01-10, G02-2–5, and G03-1–3 were Not Tested. | Reproduce the time-selection issue with controlled Calendar availability, then fix the missing control and the no-slot continuation. |
+| Calendar choice and email state | Yewon G01-3 and Hojin G01-2 were marked Accepted/Significant although both described Calendar as skipped without an explicit choice; Hojin also found that the email differed from the expected state. | Improve the UX writing so users can tell which step they are on. Revise booking emails to explain the current state and next action more clearly. |
+| Decision and editing controls | Yewon H01-8 found Confirm disabled with zero note-like events selected; Yewon G02-2 could not find Change; Hojin G02-1 lacked the agreed-time and Change view. | Fix the bug that prevents users from continuing when their Calendar has no note-like events and they select none. Ensure Change is available once a time has been agreed. |
+
+The rejected cases centered on sign-in availability and guest time selection. Other comments exposed unclear Calendar and email wording, along with missing or disabled controls. The Photon limit was addressed during testing; before release, we will fix the remaining time-selection and confirmation bugs and make each booking step and email easier to understand.
+
+#### 3. Changes since Round 1
+
+The Cycle 1 report gives an acceptance rate of **26% of assigned steps** (19/72) and **76% of executed steps** (19/25). In Cycle 2, these rates were **92.6%** (163/176) and **98.8%** (163/165), respectively. Cycle 1 had many blocked steps, and the scripts and tester groups differed, so the rate change alone cannot establish product improvement. The table below checks whether earlier issues recurred. Its results show progress in test setup, host onboarding, and navigation, while guest time selection and Calendar behavior still need follow-up.
+
+| Round 1 finding | Cycle 2 evidence | Current interpretation |
+|---|---|---|
+| Test host links failed and the script expected the wrong first `/app` screen. | G01-1 was Accepted by all four testers. H01-1 matched the revised screen for three testers; Hojin's sign-in was interrupted by Photon's free-tier limit, which the team addressed during the session. | The test links and revised screen expectation worked in Cycle 2, and the Photon capacity issue was resolved after it was reported. |
+| The host could not find the next step after Calendar consent or reach the request and schedule views. | H01-4 and H01-6 were Accepted by all four; H01-5 was Accepted by three and Not Tested by Mingyu(TA). H03-5 and H04-1 were Accepted by all four. The script named Telegram, but most participants preferred to test with iMessage on site. | The tested host continuation and navigation flows improved without a reported issue. The use of iMessage reflected participants' preference during the session. |
+| **Skip for now**, booking-link email behavior, and the explanation of host availability were confusing. | G01-3 and G01-8 were marked Accepted by all four. Yewon and Hojin nevertheless reported apparent automatic skipping, and Hojin reported mismatched email content. | Compared with Cycle 1, testers appeared to understand this part of the flow more readily. |
+| The guest's chosen-time request was not ready in the earlier session. | H03-1 was Accepted by all four, but Hojin G01-9 could not select a time and did not complete the later guest journey during the session. | The host part improved; the guest experience needs closer review. |
+
+#### 4. Overall comments and responses
+
+| Tester | Overall feedback | Post-UAT 2 actions |
+|---|---|---|
+| Yewon | Slow replies; the logo should return home; the host's booking link should remain accessible after its brief appearance in iMessage. | The brand link now returns to the host workspace, and the dashboard keeps the host's booking link visible and copyable. The team is comparing AI models to improve response time. |
+| Hojin | The tutorial felt heavier than learning the product through early conversations with Thyme. | We revised the tutorial to be clearer and more engaging, so users understand why it is useful. Users who prefer not to follow it can skip it. |
+| Taeho(TA) | Replies were slow enough that progress was hard to recognize. | Setup messages now label progress. Multiple AI models are being evaluated for latency and task quality. |
+| Mingyu(TA) | No overall comment was recorded. | — |
+
+#### 5. Plans for release
+
+To prepare for release, we plan to make the following improvements before the upcoming beta testing and the end of the development period.
+
+| Priority | Development work | Check before release |
+|---|---|---|
+| **1. Guest booking flow** | Reproduce the missing **Choose this time** control with known Calendar availability. Fix time selection and preserve the chosen time through proposal and agreement; show **Change** and withdrawal controls in the correct state. Give a clear next step when no time is available. | A guest can select a time, see the agreed state, then change or withdraw the request; the no-slot path does not strand the guest. |
+| **2. Calendar and email consistency** | Make the Calendar choice or skip explicit, keep the request state and email content consistent with that choice, and verify that booking writes one Google Calendar event. | The guest sees the choice they made, receives the expected email once, and the agreed booking appears once on the host's Calendar. |
+| **3. Host setup and service reliability** | Keep the one-month paid Photon plan in place during beta testing and monitor login reliability. Fix the disabled **Confirm** state when no note-like events are selected. | A new host can complete sign-in, linking, Calendar setup, and booking-link publication without a dead end. |
+| **4. Responsiveness and navigation** | Continue comparing AI models for reply speed and task quality, then use the results to improve latency. Keep progress visible while waiting and regression-test the updated home link and persistent booking link on the dashboard. | Reply time and task quality are measured, and the navigation improvements remain usable in the release build. |
+
 ### Iteration 3 UAT stories (used in UAT cycle 1)
 
 
