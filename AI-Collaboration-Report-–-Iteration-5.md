@@ -10,7 +10,7 @@ Team members used Claude Code and Codex to refine the host and guest experience 
 
 ## 2. Prompt History and Collaboration Process
 
-The four members' local evidence contains 912 input events: Haesung 73, Yujin 221, Eunwoo 104, and Dohyeon 514. The team's separate Iteration 5 Prompt Log preserves their chronological records by member.
+The four members' local evidence contains 912 input events: Haesung 73, Yujin 221, Eunwoo 104, and Dohyeon 514. The separate [Iteration 5 Prompt Log](https://github.com/snuhcs-course/swpp-2026-project-team-01/wiki/Iteration-5-Prompt-Log) links their individual chronological records.
 
 Team meetings made KakaoTalk group scheduling an iteration goal: calling Thyme in a room should return one link where members can submit Google Calendar availability or paint free times. Members used AI to draft the OpenSpec change and implement the participant page, room commands, scheduling logic, and tests. Real-room checks prompted targeted changes: return the link immediately, allow hostless meetings, ask for missing dates, and answer ordinary questions without starting a meeting. This was the iteration's largest AI collaboration.
 
