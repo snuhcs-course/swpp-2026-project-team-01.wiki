@@ -2,7 +2,7 @@
 
 Team 01 · SWPP 2026 · Plan version 1, 2026-11-29 · Beta window: Monday 2026-12-07 to Friday 2026-12-11
 
-Find Me a Time is an AI scheduling agent for external one-to-one meetings. A **host** signs in with Google, links iMessage or Telegram, and sets up hours and places with the assistant (Thyme). A **requester** (guest) opens the host's booking link, negotiates a time with the assistant, and the meeting is booked only after the host approves. The beta build is the production deployment at **https://findmeatime.com**.
+Find Me a Time is an AI scheduling agent for external one-to-one meetings. A **host** signs in with Google, links iMessage, SMS or KakaoTalk, and sets up hours and places with the assistant (Thyme). A **requester** (guest) opens the host's booking link, negotiates a time with the assistant, and the meeting is booked only after the host approves. The beta build is the production deployment at **https://findmeatime.com**.
 
 This is a prospective plan. Objectives and thresholds below are fixed as of this version. If we change any of them after alpha testing (2026-11-30) or during the beta, we add a dated entry to [Change log](#7-change-log) with the reason instead of editing the original values.
 
@@ -12,7 +12,7 @@ This is a prospective plan. Objectives and thresholds below are fixed as of this
 | --- | --- | --- | --- | --- |
 | O1 | **A new host can finish setup on their own.** A host who has never seen the product can sign in, connect Google Calendar, link a messenger and publish a booking link without help from the team. | Hosts are the side who adopt the product. Setup has several hand-offs (Google consent, messenger link, chat setup); any one of them can stop a host. Stories H01, H02, A01. | Setup funnel from PostHog: `landing → sign-in → calendar connected → messenger linked → setup confirmed (setup.confirm_settings)`. Time from first sign-in to setup confirmed. Drop-off rate at each funnel step and tester churn rate (§3). Session replays and rage/dead clicks at the step where people drop. Interview question on the hardest step. | ≥ 70% of beta hosts who sign in reach *setup confirmed*. Median time to setup ≤ 15 minutes. No funnel step loses more than 2 testers to the same cause. Tester churn rate ≤ 30%. |
 | O2 | **A requester can get a meeting booked through the booking link.** A guest with no account can open a link, agree on a time with the assistant, and see the result after the host decides. | This is the core value: the meeting gets scheduled. Stories G01, G03, H03, US-15, US-19. | Request funnel: booking page opened → request created → proposal shared with host → host decision (`request.host_profile.decide` / approval in chat) → booking confirmed. Time from request created to booking confirmed. Number of assistant turns per completed request. | ≥ 60% of started requests end in a confirmed booking or an explicit decline/withdraw (not abandoned). Median assistant turns to a proposal ≤ 8. Zero double bookings and zero bookings the host did not approve. |
-| O3 | **Hosts trust the assistant to act in messenger.** Hosts approve, decline or adjust requests from iMessage or Telegram instead of opening the web app. | The product's promise is "scheduling inside your own conversation". If hosts fall back to the web, the messenger channels are not pulling their weight. Stories H03, H04, US-18, US-19. | Share of host decisions made through a messenger vs. the web (`channel_message_received`, decision commands by `actor_kind`/channel). Interview: "Did you trust the assistant's reply? Did anything surprise you?" | ≥ 50% of host decisions made in a messenger. No reported case where the assistant claimed an action it did not take. |
+| O3 | **Hosts trust the assistant to act in messenger.** Hosts approve, decline or adjust requests from iMessage, SMS or KakaoTalk instead of opening the web app. | The product's promise is "scheduling inside your own conversation". If hosts fall back to the web, the messenger channels are not pulling their weight. Stories H03, H04, US-18, US-19. | Share of host decisions made through a messenger vs. the web (`channel_message_received`, decision commands by `actor_kind`/channel). Interview: "Did you trust the assistant's reply? Did anything surprise you?" | ≥ 50% of host decisions made in a messenger. No reported case where the assistant claimed an action it did not take. |
 | O4 | **The service is reliable in the wild.** Real devices, networks and calendars do not break the core flows. | Alpha and UAT ran on the team's machines and accounts. Real users bring other browsers, calendars and timing. | `agent_turn_failed` / `agent_turn_completed`, `command_failed` / all commands, `job_processed` with `result ≠ ok`, front-end `$exception`, web vitals (LCP), assistant reply latency. | Agent turn failure rate ≤ 3%. Command failure rate ≤ 2%. No Sev-1 bug open for more than 24 hours. p75 LCP on the landing and booking pages ≤ 2.5 s. |
 
 ## 2. Participants and distribution
@@ -22,7 +22,7 @@ This is a prospective plan. Objectives and thresholds below are fixed as of this
 | Group | Target | How we recruit | Characteristics |
 | --- | --- | --- | --- |
 | In-class testers | ~3 (assigned by the course) | Assigned by the TAs; contacted by the team before 12/7 with the link and a one-page guide | SWPP students; act as hosts and requesters |
-| Out-of-class testers | **at least 6** (≥ 3 hosts, ≥ 3 requesters) | Personal invitations from each team member (2 each, from friends, lab mates, club members and people who schedule meetings often: TAs, graduate students, startup founders) | Adults who own a Google account; hosts should have an iPhone (iMessage) or Telegram and a Google Calendar they actually use. |
+| Out-of-class testers | **at least 6** (≥ 3 hosts, ≥ 3 requesters) | Personal invitations from each team member (2 each, from friends, lab mates, club members and people who schedule meetings often: TAs, graduate students, startup founders) | Adults who own a Google account; hosts should have an iPhone (iMessage), a phone that receives SMS, or KakaoTalk, and a Google Calendar they actually use. |
 
 The team keeps an invitation list that maps each tester's account to their group.
 
@@ -42,7 +42,7 @@ Testers interact with the team, not with each other. Team members send meeting r
 
 ### Access method
 
-Testers open https://findmeatime.com in their own browser (desktop or phone). Hosts link iMessage or Telegram from the setup screen.
+Testers open https://findmeatime.com in their own browser (desktop or phone). Hosts link iMessage, SMS or KakaoTalk from the setup screen.
 
 The Google OAuth app is verified, Calendar scopes included, so any Google account can sign in. The site is open to anyone, but the beta is **invitation-based** because host sign-up has admission limits and model usage is budgeted.
 
@@ -72,7 +72,7 @@ Each tester receives a short guide (link, what to try, how to report a bug, priv
 | Request completion | Requests ending in booking confirmed, declined or withdrawn ÷ requests created (from the database, cross-checked with events) | O2 |
 | Time to booking | Booking confirmed − request created; median | O2 |
 | Assistant turns per request | `agent_turn_completed` events in requester sessions until the proposal is shared | O2 |
-| Messenger decision share | Host decisions whose actor arrived from iMessage/Telegram ÷ all host decisions | O3 |
+| Messenger decision share | Host decisions whose actor arrived from iMessage/SMS/KakaoTalk ÷ all host decisions | O3 |
 | Feature usage | Count of each command operation (change suggestions, withdrawals, manual availability, calendar role changes, cancel/reschedule) | O2, O3 |
 | Agent turn failure rate | `agent_turn_failed` ÷ (`agent_turn_completed` + `agent_turn_failed`) | O4 |
 | Command failure rate | `command_failed` ÷ all command events | O4 |
@@ -100,7 +100,7 @@ A PostHog dashboard holds the two funnels, the failure rates and the daily activ
 | Feature | What can go wrong |
 | --- | --- |
 | **Requester (guest) assistant** — negotiates a time on the booking page | Proposes a time the host is busy; leaks the host's private events; claims a booking or approval that did not happen; is manipulated by the guest (prompt injection) |
-| **Host review assistant** — reads requests and records the host's decision, including approval in plain words in iMessage/Telegram | Approves something the host did not clearly approve; reports the wrong details back; declines or shares without the exact command |
+| **Host review assistant** — reads requests and records the host's decision, including approval in plain words in iMessage or KakaoTalk (SMS decisions also name the exact request reference) | Approves something the host did not clearly approve; reports the wrong details back; declines or shares without the exact command |
 | **Host setup assistant** — drafts hours, places and buffers from the conversation (and optional calendar screenshot) | Saves values the host did not say; ignores corrections; keeps asking after the host answered |
 
 ### Quality dimensions and thresholds
