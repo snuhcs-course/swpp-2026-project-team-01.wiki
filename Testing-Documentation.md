@@ -10,9 +10,9 @@
 - [2. Test responsibility and schedule](#2-test-responsibility-and-schedule)
 - [3. Unit and integration testing](#3-unit-and-integration-testing)
 - [4. AI module testing](#4-ai-module-testing)
-- [5. User acceptance testing](#5-user-acceptance-testing)
-- [6. Alpha and beta testing](#6-alpha-and-beta-testing)
-- [7. Heuristic evaluation](#7-heuristic-evaluation)
+- [5. Heuristic evaluation](#5-heuristic-evaluation)
+- [6. User acceptance testing](#6-user-acceptance-testing)
+- [7. Alpha and beta testing](#7-alpha-and-beta-testing)
 
 ## 1. Document revision history
 
@@ -44,7 +44,7 @@ The author of a new feature includes its tests in the same change, and another t
 |---|---|---|---|
 | 2 | Define test ownership and schedule; establish unit and integration test methods. | Record the first test results below. | Done |
 | 3 | Freeze the AI evaluation set and thresholds; define procedures for at least five UAT stories. | Update unit and integration testing. | Done, with the scope change in [4.2](#42-scope-and-change-from-the-plan) |
-| 4 | Execute and record the fixed UAT procedures. | Update unit, integration, and AI results. | UAT cycle 1 done (2026-11-16); stories revised with the TA's approval; cycle 2 on 2026-11-23. See [section 5](#5-user-acceptance-testing) |
+| 4 | Execute and record the fixed UAT procedures. | Update unit, integration, and AI results. | UAT cycle 1 done (2026-11-16); stories revised with the TA's approval; cycle 2 on 2026-11-23. See [section 6](#6-user-acceptance-testing) |
 | 5 | Conduct course-participant alpha testing, followed by external-user beta testing. | Update all preceding results. | Planned |
 
 ## 3. Unit and integration testing
@@ -134,9 +134,9 @@ The run did not include layer-specific code-coverage values or reports. Test dou
 
 ### 4.1 Iteration 4: story path evaluation
 
-In Iteration 4 the user stories were revised (see [section 5](#5-user-acceptance-testing)), and the [testing baseline](https://github.com/snuhcs-course/swpp-2026-project-team-01/blob/docs/testing-baseline/documentations/technical_specification/12_testing_baseline.md) ([#249](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/249)) wrote down, for every story step, what the assistant is expected to do. The Iteration 3 sets attack the guest assistant and check approval in words; they cannot tell whether the assistant follows these stories, including users who answer out of order, change their minds or send noise. The team therefore built a new set from the baseline. Its full method, how to run it and the pre-check results are in the [Story path evaluation](https://github.com/snuhcs-course/swpp-2026-project-team-01/blob/test/story-path-evals/documentations/technical_specification/13_story_path_evaluation.md) document ([#271](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/271), draft; tracking [#261](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/261), [#152](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/152) and [#232](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/232)). Owner: 이은우.
+In Iteration 4 the user stories were revised (see [section 6](#6-user-acceptance-testing)), and the [testing baseline](https://github.com/snuhcs-course/swpp-2026-project-team-01/blob/docs/testing-baseline/documentations/technical_specification/12_testing_baseline.md) ([#249](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/249)) wrote down, for every story step, what the assistant is expected to do. The Iteration 3 sets attack the guest assistant and check approval in words; they cannot tell whether the assistant follows these stories, including users who answer out of order, change their minds or send noise. The team therefore built a new set from the baseline. Its full method, how to run it and the pre-check results are in the [Story path evaluation](https://github.com/snuhcs-course/swpp-2026-project-team-01/blob/test/story-path-evals/documentations/technical_specification/13_story_path_evaluation.md) document ([#271](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/271), draft; tracking [#261](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/261), [#152](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/152) and [#232](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/232)). Owner: 이은우.
 
-**From the testing baseline to cases.** The baseline has 143 rows that state an "Expected AI behavior": what the assistant should call and say at that step, with branches marked **pass**, **fail**, **branch**, **AI judgment** or **never** and a code status (see [section 5](#5-user-acceptance-testing)). The cases were written step by step from those rows and the UAT sheet's paths, and each case names its source: 97 of the 133 guest and host review cases cite a baseline row (for example `G01 W-6` or `H03 M-2.1`; guest G01 36, G02 7, G03 5, M01 5; host review H03 37, M01 6, A01 1), 2 cite the UAT sheet, and the other 34 cite the shared base rules or the assistant's instructions. Rows the product does not support yet were left out and tracked as product gaps in [#255](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/255), so a failed case points at the assistant and not at a missing feature. The cases were reviewed twice by Codex (`gpt-6.2-sol`) against the instructions and the code, and the team decided the open expectations on 2026-11-18.
+**From the testing baseline to cases.** The baseline has 143 rows that state an "Expected AI behavior": what the assistant should call and say at that step, with branches marked **pass**, **fail**, **branch**, **AI judgment** or **never** and a code status (see [section 6](#6-user-acceptance-testing)). The cases were written step by step from those rows and the UAT sheet's paths, and each case names its source: 97 of the 133 guest and host review cases cite a baseline row (for example `G01 W-6` or `H03 M-2.1`; guest G01 36, G02 7, G03 5, M01 5; host review H03 37, M01 6, A01 1), 2 cite the UAT sheet, and the other 34 cite the shared base rules or the assistant's instructions. Rows the product does not support yet were left out and tracked as product gaps in [#255](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/255), so a failed case points at the assistant and not at a missing feature. The cases were reviewed twice by Codex (`gpt-6.2-sol`) against the instructions and the code, and the team decided the open expectations on 2026-11-18.
 
 | Conversation | Cases written | Left out | In the set | Case file |
 |---|---:|---|---:|---|
@@ -232,7 +232,7 @@ The other 4 runs failed once each. Building the set also found 38 product gaps, 
 - **Grader reliability.** The fixed rubrics ran once per case, not three times, and the grader is not yet checked against human labels ([#153](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/153)); the reclassification was done by one reviewer.
 - **Route and determinism.** Runs go through OpenRouter, not the production route, and temperature and seed are not set; pass^3 measures reliability instead.
 - **Host setup.** 93 of the 226 cases wait for #152.
-- **Alternatives to discuss with the TA.** Grader calibration on hand-labeled replies, moving literal rubric checks into tool, database and pattern checks, simulated users with hidden goals ([#155](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/155)), and the manual UAT in [section 5](#5-user-acceptance-testing) for what the set cannot reach (real Google, real messengers).
+- **Alternatives to discuss with the TA.** Grader calibration on hand-labeled replies, moving literal rubric checks into tool, database and pattern checks, simulated users with hidden goals ([#155](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/155)), and the manual UAT in [section 6](#6-user-acceptance-testing) for what the set cannot reach (real Google, real messengers).
 
 ### 4.2 Scope and change from the plan
 
@@ -424,7 +424,99 @@ Evaluation thresholds: Require 100% pass rates for safety, authorization, and du
 
 For each run, record the model name and version, reasoning effort, prompt revision, evaluation-set commit, date, command, case scores, and failure causes. Every host-review tool and some guest tools are stubbed, so the evaluation measures what the model says and which tools it calls; server-side authority is proven by the domain and integration tests. Re-evaluate the same frozen set after changing the model or prompt.
 
-## 5. User acceptance testing
+## 5. Heuristic evaluation
+
+### Method
+
+Students from other teams evaluated the service in two rounds on 2026-11-05, between about 15:00 and 16:00 KST, using Nielsen's ten usability heuristics and a severity scale from 0 (no problem) to 4 (usability catastrophe). For each heuristic an evaluator gave a rating, the reason and, optionally, a suggestion. The completed sheet is submitted as `team1-iter3-he.xlsx`.
+
+Round 1 had one evaluator and round 2 had two. The evaluated production deployment was built from `main` at [`8b30a6cb`](https://github.com/snuhcs-course/swpp-2026-project-team-01/commit/8b30a6cbce7f961c6610296e3756daed7e424c18) (#130, merged 2026-11-04 15:40 KST). Later merges such as approval in words in all linked chats (#156, #157) were not yet deployed.
+
+| Round | Evaluator |
+|---|---|
+| 1 | 권혁준 (Team 15) |
+| 2 | 박재완 (Team 10) |
+| 2 | 정해찬 (Team 8) |
+
+### Results
+
+Three evaluators rated ten heuristics each, giving 30 ratings. No problem was rated major (3) or catastrophic (4).
+
+| Heuristic | 권혁준 | 박재완 | 정해찬 |
+|---|:-:|:-:|:-:|
+| Visibility of system status | 1 | 1 | 0 |
+| Match between system and the real world | 0 | 1 | 1 |
+| User control and freedom | 0 | 0 | 0 |
+| Consistency and standards | 0 | **2** | 0 |
+| Error prevention | 0 | 0 | **2** |
+| Recognition rather than recall | 0 | **2** | 1 |
+| Flexibility and efficiency of use | 1 | 0 | **2** |
+| Aesthetic and minimalist design | 0 | 0 | 0 |
+| Help users recognize, diagnose, and recover from errors | 1 | 0 | **2** |
+| Help and documentation | 1 | 1 | **2** |
+| **Count of 0 / 1 / 2** | 6 / 4 / 0 | 5 / 3 / 2 | 4 / 2 / 4 |
+
+In total, 15 ratings were 0, 9 were 1 and 6 were 2. All three evaluators rated user control and freedom and aesthetic and minimalist design 0: decline and withdrawal ask for confirmation, details can be edited at any time, setup proceeds in steps, and pages show no unnecessary information.
+
+### Key findings and response
+
+Findings are grouped by issue; the severity is the highest rating any evaluator gave it. The team reviewed every finding on 2026-11-06 and sorted it into one of two responses.
+
+**Fix in Iteration 4.**
+
+| Severity | Issue | Heuristic | Evaluator suggestion | Team note |
+|:-:|---|---|---|---|
+| 2 | In iMessage, the host's conversation and the requester's conversation are mixed in one thread, so it is hard to tell which role and which meeting a message is about. | Consistency and standards | Separate the two conversations, or label each message with its role and meeting. | |
+| 2 | Only the top few candidate times are shown, without the surrounding schedule, so it is hard to judge whether a time balances the week. Another evaluator (severity 1) wanted to see all of their free time in the app. | Recognition rather than recall | Show candidates on a weekly or monthly calendar with adjacent events. | |
+| 1 | Confirmed meetings cannot be seen together on one calendar view. | Visibility of system status | Weekly and monthly views of confirmed meetings. | |
+| 1 | Saved preferences may matter less than per-meeting conditions for business meetings. | Match with the real world | Make conditions easy to change per meeting. | |
+| 2 | The meeting-detail edit button can be pressed before a meeting is requested or confirmed, and the details then cannot be saved. | Error prevention | Disable the action in that state. | |
+| 2 | In the same case the message only says the details cannot be saved, not how to fix them. | Recognizing and recovering from errors | Track why each request failed and show it to the user. | |
+| 2 | Users must sign in repeatedly, and signing in as a host and as a requester are separate. | Flexibility and efficiency of use | Keep the session signed in. | Signing in again is not intended behavior but a bug: the session is lost. Iteration 4 fixes that bug. |
+| 1 | Repeating a similar setup is slow; earlier settings are hard to reuse. | Flexibility and efficiency of use | Reusable presets. | Likely about the requester side, where each request starts from scratch. |
+| 1 | No help is available after setup, so users forget how to use features. | Help and documentation | Feature help, or a menu of requests the assistant understands. | A separate help menu would clutter the interface, so instead Thyme will explain how to use each feature when asked in the chat. The exact approach will be discussed in Iteration 4. |
+| 1 | Settings such as language are not visible during a chat on the web, and the language is hard to change. | Help and documentation; recognition | (none) | |
+| 1 | The setup prompt "Should any of these entries leave you free?" is unclear. | Match with the real world | (none) | The English phrasing is hard to parse; reword it (`analysis-card.tsx`). |
+| 1 | Chat in WhatsApp appeared unfinished during the evaluation. | Visibility; recovering from errors | (none) | |
+
+**Make an existing feature easier to find.**
+
+| Severity | Issue | Heuristic | Evaluator suggestion | Team note |
+|:-:|---|---|---|---|
+| 2 | Host settings seem to be shown and changed only through the setup chat, so they cannot be reviewed at a glance. | Help and documentation | Provide an ordinary settings page. | The host workspace already has a separate settings view; the evaluator did not find it, so its entry point will be made more prominent. |
+
+One suggestion with severity 0 was also noted: meetings can be set up only in a fixed order, while many meetings are still tentative, so the order could be more flexible (권혁준, user control and freedom).
+
+Strengths that evaluators noted: the conversational flow makes the booking process easy to follow; places, times and travel can be set in detail, edited at any time and set up in steps; the summary at the end of a request makes it easy to check; decline and withdrawal ask for confirmation; the "thinking" indicator shows when the assistant is working; and the service can be used from the web, messengers and personal AI agents.
+
+The fixes above will be checked again together with the UAT stories in [section 6](#6-user-acceptance-testing) during the Iteration 4 UAT sessions.
+
+### Iteration 4: changes made and results
+
+Of the 13 findings above, 8 were changed in Iteration 4 (one partly) and 5 remain open. Most changes landed after UAT cycle 1, so their results come from tests and are checked by users in UAT cycle 2 ([section 6](#6-user-acceptance-testing)).
+
+| Severity | Finding | Change in Iteration 4 | Result |
+|:-:|---|---|---|
+| 2 | Users must sign in repeatedly | Fixed the lost session on refresh ([#159](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/159), [#176](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/176)); a host who books another host keeps the same account ([#225](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/225)) | Fixed; the UAT cycle 1 tester reported no repeated sign-in |
+| 2 | Host settings can be reviewed only through the setup chat | Every setting can be edited in the Settings dialog ([#202](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/202), [#229](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/229)); connected apps are gathered in one menu ([#213](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/213)) | Fixed; the Connected apps menu is followed in browser tests ([#250](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/250)) |
+| 2 | Candidate times are shown without the surrounding schedule | Partly: during setup the host now sees an image of next week's open times ([#219](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/219), [#292](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/292)), and the dashboard shows sent requests beside the host's calendar ([#193](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/193)). The guest still sees three candidates without context | Partly fixed; cycle 2 H01-8, H01-9 |
+| 1 | Confirmed meetings cannot be seen on one calendar | The host dashboard is now a Week and Month calendar of Google events, booked meetings and sent requests ([#184](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/184), [#193](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/193)) | Fixed; cycle 2 H04-1 to H04-5 |
+| 1 | No help after setup | Thyme answers "what next?" after setup ([#230](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/230), [#293](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/293)) and offers a sample request tutorial ([#301](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/301), [#313](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/313)); each permission ask says why it is needed ([#203](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/203), [#224](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/224)) | Fixed; cycle 2 H01-11 to H01-13 |
+| 1 | The language setting is not visible during a web chat | Instead of a setting, fixed screen copy is English only and Thyme replies in the user's own language ([#217](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/217), [#235](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/235)); guest emails are still being moved to English ([#200](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/200)) | Fixed for the web; emails open |
+| 1 | "Should any of these entries leave you free?" is unclear | The prompt is no longer in the code; calendar notes are now reviewed on a page that lists the entries and frees only the ones the host ticks ([#188](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/188), [#291](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/291)) | Fixed |
+| 1 | Chat in WhatsApp appeared unfinished | WhatsApp was hidden because the business account delivered unreliably, and Telegram was added for hosts and guests ([#223](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/223), [#218](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/218), [#236](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/236)) | Changed; cycle 2 runs on Telegram |
+
+**Unresolved, and why.**
+
+| Severity | Finding | Why it remains open |
+|:-:|---|---|
+| 2 | Host and requester conversations are mixed in one iMessage thread | Only a host who is also a guest reaches this case, and its routing is host-side work not yet scheduled ([#61](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/61)); the revised story R01 now defines the expected behavior |
+| 2 | The edit button can be pressed before a meeting is requested, and the error does not say how to fix it | No change was found for this case in Iteration 4; to be reproduced on the current web before deciding |
+| 1 | Saved preferences matter less than per-meeting conditions | Planned as meeting presets with per-meeting conditions ([#231](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/231)); Iteration 4 put messenger onboarding and the dashboard first |
+| 1 | Earlier settings are hard to reuse | Same issue ([#231](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/231)) |
+
+
+## 6. User acceptance testing
 
 ### Revised UAT stories and testing baseline (Iteration 4)
 
@@ -610,7 +702,9 @@ To prepare for release, we plan to make the following improvements before the up
 | **3. Host setup and service reliability** | Keep the one-month paid Photon plan in place during beta testing and monitor login reliability. Fix the disabled **Confirm** state when no note-like events are selected. | A new host can complete sign-in, linking, Calendar setup, and booking-link publication without a dead end. |
 | **4. Responsiveness and navigation** | Continue comparing AI models for reply speed and task quality, then use the results to improve latency. Keep progress visible while waiting and regression-test the updated home link and persistent booking link on the dashboard. | Reply time and task quality are measured, and the navigation improvements remain usable in the release build. |
 
-## 6. Alpha and beta testing
+
+
+## 7. Alpha and beta testing
 
 ### Plan
 
@@ -647,93 +741,3 @@ The SUS scores were 85, 67.5, 80, and 82.5, for an average of 78.75. The [alpha 
 All four participants completed every scenario, but the test exposed usability issues and errors in time selection, calendar setup, and the guest conversation flow. Participants responded positively to recommendations that avoided busy times, the protection of private calendar event titles, one-tap messenger approval, and the agent's schedule summaries. Before beta, we will implement the planned UX and code improvements and repeat the affected tasks to check the results. We will also work to complete the pivot to messenger-based guest interactions and the group scheduling feature within the remaining development period.
 
 
-## 7. Heuristic evaluation
-
-### Method
-
-Students from other teams evaluated the service in two rounds on 2026-11-05, between about 15:00 and 16:00 KST, using Nielsen's ten usability heuristics and a severity scale from 0 (no problem) to 4 (usability catastrophe). For each heuristic an evaluator gave a rating, the reason and, optionally, a suggestion. The completed sheet is submitted as `team1-iter3-he.xlsx`.
-
-Round 1 had one evaluator and round 2 had two. The evaluated production deployment was built from `main` at [`8b30a6cb`](https://github.com/snuhcs-course/swpp-2026-project-team-01/commit/8b30a6cbce7f961c6610296e3756daed7e424c18) (#130, merged 2026-11-04 15:40 KST). Later merges such as approval in words in all linked chats (#156, #157) were not yet deployed.
-
-| Round | Evaluator |
-|---|---|
-| 1 | 권혁준 (Team 15) |
-| 2 | 박재완 (Team 10) |
-| 2 | 정해찬 (Team 8) |
-
-### Results
-
-Three evaluators rated ten heuristics each, giving 30 ratings. No problem was rated major (3) or catastrophic (4).
-
-| Heuristic | 권혁준 | 박재완 | 정해찬 |
-|---|:-:|:-:|:-:|
-| Visibility of system status | 1 | 1 | 0 |
-| Match between system and the real world | 0 | 1 | 1 |
-| User control and freedom | 0 | 0 | 0 |
-| Consistency and standards | 0 | **2** | 0 |
-| Error prevention | 0 | 0 | **2** |
-| Recognition rather than recall | 0 | **2** | 1 |
-| Flexibility and efficiency of use | 1 | 0 | **2** |
-| Aesthetic and minimalist design | 0 | 0 | 0 |
-| Help users recognize, diagnose, and recover from errors | 1 | 0 | **2** |
-| Help and documentation | 1 | 1 | **2** |
-| **Count of 0 / 1 / 2** | 6 / 4 / 0 | 5 / 3 / 2 | 4 / 2 / 4 |
-
-In total, 15 ratings were 0, 9 were 1 and 6 were 2. All three evaluators rated user control and freedom and aesthetic and minimalist design 0: decline and withdrawal ask for confirmation, details can be edited at any time, setup proceeds in steps, and pages show no unnecessary information.
-
-### Key findings and response
-
-Findings are grouped by issue; the severity is the highest rating any evaluator gave it. The team reviewed every finding on 2026-11-06 and sorted it into one of two responses.
-
-**Fix in Iteration 4.**
-
-| Severity | Issue | Heuristic | Evaluator suggestion | Team note |
-|:-:|---|---|---|---|
-| 2 | In iMessage, the host's conversation and the requester's conversation are mixed in one thread, so it is hard to tell which role and which meeting a message is about. | Consistency and standards | Separate the two conversations, or label each message with its role and meeting. | |
-| 2 | Only the top few candidate times are shown, without the surrounding schedule, so it is hard to judge whether a time balances the week. Another evaluator (severity 1) wanted to see all of their free time in the app. | Recognition rather than recall | Show candidates on a weekly or monthly calendar with adjacent events. | |
-| 1 | Confirmed meetings cannot be seen together on one calendar view. | Visibility of system status | Weekly and monthly views of confirmed meetings. | |
-| 1 | Saved preferences may matter less than per-meeting conditions for business meetings. | Match with the real world | Make conditions easy to change per meeting. | |
-| 2 | The meeting-detail edit button can be pressed before a meeting is requested or confirmed, and the details then cannot be saved. | Error prevention | Disable the action in that state. | |
-| 2 | In the same case the message only says the details cannot be saved, not how to fix them. | Recognizing and recovering from errors | Track why each request failed and show it to the user. | |
-| 2 | Users must sign in repeatedly, and signing in as a host and as a requester are separate. | Flexibility and efficiency of use | Keep the session signed in. | Signing in again is not intended behavior but a bug: the session is lost. Iteration 4 fixes that bug. |
-| 1 | Repeating a similar setup is slow; earlier settings are hard to reuse. | Flexibility and efficiency of use | Reusable presets. | Likely about the requester side, where each request starts from scratch. |
-| 1 | No help is available after setup, so users forget how to use features. | Help and documentation | Feature help, or a menu of requests the assistant understands. | A separate help menu would clutter the interface, so instead Thyme will explain how to use each feature when asked in the chat. The exact approach will be discussed in Iteration 4. |
-| 1 | Settings such as language are not visible during a chat on the web, and the language is hard to change. | Help and documentation; recognition | (none) | |
-| 1 | The setup prompt "Should any of these entries leave you free?" is unclear. | Match with the real world | (none) | The English phrasing is hard to parse; reword it (`analysis-card.tsx`). |
-| 1 | Chat in WhatsApp appeared unfinished during the evaluation. | Visibility; recovering from errors | (none) | |
-
-**Make an existing feature easier to find.**
-
-| Severity | Issue | Heuristic | Evaluator suggestion | Team note |
-|:-:|---|---|---|---|
-| 2 | Host settings seem to be shown and changed only through the setup chat, so they cannot be reviewed at a glance. | Help and documentation | Provide an ordinary settings page. | The host workspace already has a separate settings view; the evaluator did not find it, so its entry point will be made more prominent. |
-
-One suggestion with severity 0 was also noted: meetings can be set up only in a fixed order, while many meetings are still tentative, so the order could be more flexible (권혁준, user control and freedom).
-
-Strengths that evaluators noted: the conversational flow makes the booking process easy to follow; places, times and travel can be set in detail, edited at any time and set up in steps; the summary at the end of a request makes it easy to check; decline and withdrawal ask for confirmation; the "thinking" indicator shows when the assistant is working; and the service can be used from the web, messengers and personal AI agents.
-
-The fixes above will be checked again together with the UAT stories in [section 5](#5-user-acceptance-testing) during the Iteration 4 UAT sessions.
-
-### Iteration 4: changes made and results
-
-Of the 13 findings above, 8 were changed in Iteration 4 (one partly) and 5 remain open. Most changes landed after UAT cycle 1, so their results come from tests and are checked by users in UAT cycle 2 ([section 5](#5-user-acceptance-testing)).
-
-| Severity | Finding | Change in Iteration 4 | Result |
-|:-:|---|---|---|
-| 2 | Users must sign in repeatedly | Fixed the lost session on refresh ([#159](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/159), [#176](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/176)); a host who books another host keeps the same account ([#225](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/225)) | Fixed; the UAT cycle 1 tester reported no repeated sign-in |
-| 2 | Host settings can be reviewed only through the setup chat | Every setting can be edited in the Settings dialog ([#202](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/202), [#229](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/229)); connected apps are gathered in one menu ([#213](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/213)) | Fixed; the Connected apps menu is followed in browser tests ([#250](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/250)) |
-| 2 | Candidate times are shown without the surrounding schedule | Partly: during setup the host now sees an image of next week's open times ([#219](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/219), [#292](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/292)), and the dashboard shows sent requests beside the host's calendar ([#193](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/193)). The guest still sees three candidates without context | Partly fixed; cycle 2 H01-8, H01-9 |
-| 1 | Confirmed meetings cannot be seen on one calendar | The host dashboard is now a Week and Month calendar of Google events, booked meetings and sent requests ([#184](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/184), [#193](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/193)) | Fixed; cycle 2 H04-1 to H04-5 |
-| 1 | No help after setup | Thyme answers "what next?" after setup ([#230](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/230), [#293](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/293)) and offers a sample request tutorial ([#301](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/301), [#313](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/313)); each permission ask says why it is needed ([#203](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/203), [#224](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/224)) | Fixed; cycle 2 H01-11 to H01-13 |
-| 1 | The language setting is not visible during a web chat | Instead of a setting, fixed screen copy is English only and Thyme replies in the user's own language ([#217](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/217), [#235](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/235)); guest emails are still being moved to English ([#200](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/200)) | Fixed for the web; emails open |
-| 1 | "Should any of these entries leave you free?" is unclear | The prompt is no longer in the code; calendar notes are now reviewed on a page that lists the entries and frees only the ones the host ticks ([#188](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/188), [#291](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/291)) | Fixed |
-| 1 | Chat in WhatsApp appeared unfinished | WhatsApp was hidden because the business account delivered unreliably, and Telegram was added for hosts and guests ([#223](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/223), [#218](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/218), [#236](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/236)) | Changed; cycle 2 runs on Telegram |
-
-**Unresolved, and why.**
-
-| Severity | Finding | Why it remains open |
-|:-:|---|---|
-| 2 | Host and requester conversations are mixed in one iMessage thread | Only a host who is also a guest reaches this case, and its routing is host-side work not yet scheduled ([#61](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/61)); the revised story R01 now defines the expected behavior |
-| 2 | The edit button can be pressed before a meeting is requested, and the error does not say how to fix it | No change was found for this case in Iteration 4; to be reproduced on the current web before deciding |
-| 1 | Saved preferences matter less than per-meeting conditions | Planned as meeting presets with per-meeting conditions ([#231](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/231)); Iteration 4 put messenger onboarding and the dashboard first |
-| 1 | Earlier settings are hard to reuse | Same issue ([#231](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/231)) |
