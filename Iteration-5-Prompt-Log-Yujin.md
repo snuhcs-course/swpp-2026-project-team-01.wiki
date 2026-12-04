@@ -1,6 +1,6 @@
 # Iteration 5 Prompt Log — Yujin
 
-November 21–December 4, 2026 (Asia/Seoul). This page reproduces the `Complete chronological input-prompt log` section of the supplied `iteration-5-ai-evidence-yujin.md` file. The entries keep their original wording and language, including the source file’s marked redactions and omitted attachments.
+November 21–December 4, 2026 (Asia/Seoul). This page contains chronological input records from the supplied `iteration-5-ai-evidence-yujin.md` file.
 
 [Back to Iteration 5 Prompt Log](https://github.com/snuhcs-course/swpp-2026-project-team-01/wiki/Iteration-5-Prompt-Log)
 
@@ -194,30 +194,6 @@ Source session: `01a20696-32e6-7243-81c3-7a6cef8fb965`.
 좋아 그럼 이것도 풀리퀘 올려줘, 이 테두리가 엄청 많은건 이메일에서도 그렇게 보이는거야
 ~~~~~~
 
-### 20. 2026-11-23T14:30:41.241+09:00 — Codex Desktop, gpt-6-luna
-
-Source session: `01a20696-32e6-7243-81c3-7a6cef8fb965`.
-
-~~~~~~text
-AI 사용량 기록은 안 해도 돼
-~~~~~~
-
-### 21. 2026-11-23T14:32:59.293+09:00 — Codex Desktop, gpt-6-luna
-
-Source session: `01a20696-32e6-7243-81c3-7a6cef8fb965`.
-
-~~~~~~text
-피알 설명은 대충써
-~~~~~~
-
-### 22. 2026-11-23T14:33:02.344+09:00 — Codex Desktop, gpt-6-luna
-
-Source session: `01a20696-32e6-7243-81c3-7a6cef8fb965`.
-
-~~~~~~text
-빨리 보내야
-~~~~~~
-
 ### 23. 2026-11-23T14:37:32.465+09:00 — Codex Desktop, gpt-6-luna
 
 Source session: `01a20696-32e6-7243-81c3-7a6cef8fb965`.
@@ -358,28 +334,12 @@ Source session: `01a210a9-c8a0-7fd0-a43b-6ac082c13d75`. Attachment present (cont
 두가지를 고치고 싶어. 우선 첫번째는 채팅 박스 안에 컨트롤러 아이콘을 없애고, 예약이 완료된 경우 채팅 박스 위에 책갈피 같은 플래그로 Change time, Withdraw request가 뜨도록 구현하고 싶어. 우선 채팅창 위에 플래그 디자인을 한번 해서 이미지로 보여줘
 ~~~~~~
 
-### 40. 2026-11-25T12:08:53.331+09:00 — Codex Desktop, gpt-6-sol
-
-Source session: `01a21084-6681-77e0-8dc5-643a07c92173`.
-
-~~~~~~text
-깃헙에 올리기까지 얼마나 걸려?
-~~~~~~
-
 ### 41. 2026-11-25T12:12:06.106+09:00 — Codex Desktop, gpt-6-sol
 
 Source session: `01a210a9-c8a0-7fd0-a43b-6ac082c13d75`. Attachment present (content not transcribed).
 
 ~~~~~~text
 엥 그런거 말고 왼쪽 끝에 약간 반원을 절반으로 자른 느낌으로 플래그마크 있잖아. 그리고 우리 디자인 컨벤션과 현재 구현 디자인에 맞춰서 구성해줘
-~~~~~~
-
-### 42. 2026-11-25T12:12:44.303+09:00 — Codex Desktop, gpt-6-sol
-
-Source session: `01a21084-6681-77e0-8dc5-643a07c92173`.
-
-~~~~~~text
-완성되면 풀리퀘 올려줘
 ~~~~~~
 
 ### 43. 2026-11-25T12:15:04.563+09:00 — Codex Desktop, gpt-6-sol
@@ -492,22 +452,6 @@ Source session: `01a210a9-c8a0-7fd0-a43b-6ac082c13d75`.
 
 ~~~~~~text
 응 시도해봐
-~~~~~~
-
-### 57. 2026-11-25T14:06:42.702+09:00 — Codex Desktop, gpt-6-sol
-
-Source session: `01a210a9-c8a0-7fd0-a43b-6ac082c13d75`.
-
-~~~~~~text
-이거 왜 draft로 올렸어? 한국어 문서 미러가 뭐야
-~~~~~~
-
-### 58. 2026-11-25T14:08:04.595+09:00 — Codex Desktop, gpt-6-sol
-
-Source session: `01a210a9-c8a0-7fd0-a43b-6ac082c13d75`.
-
-~~~~~~text
-아냐 한국어는 안 만들어도 돼...
 ~~~~~~
 
 ### 59. 2026-11-25T14:11:21.415+09:00 — Codex Desktop, gpt-6-luna
@@ -896,28 +840,12 @@ Source session: `01a2113f-f332-7150-94bc-3c1afc37a89c`.
 그래 완료되면 풀리퀘 올려주고 해당 이슈 닫아줘
 ~~~~~~
 
-### 107. 2026-11-25T15:34:25.253+09:00 — Codex Desktop, gpt-6-luna
-
-Source session: `01a2113f-f332-7150-94bc-3c1afc37a89c`.
-
-~~~~~~text
-맞아 여긴 도커 검사는 못해
-~~~~~~
-
 ### 108. 2026-11-25T15:36:24.548+09:00 — Codex Desktop, gpt-6-sol
 
 Source session: `01a21138-a3e8-79e1-9d2c-a636155dd72f`.
 
 ~~~~~~text
 목업 보여줘
-~~~~~~
-
-### 109. 2026-11-25T15:38:17.861+09:00 — Codex Desktop, gpt-6-sol
-
-Source session: `01a21138-a3e8-79e1-9d2c-a636155dd72f`. Attachment present (content not transcribed).
-
-~~~~~~text
-이렇게 중간에 줄바꿈 하지 말라고,,
 ~~~~~~
 
 ### 110. 2026-11-25T15:39:14.895+09:00 — Codex Desktop, gpt-6-sol
@@ -934,22 +862,6 @@ Source session: `01a21138-a3e8-79e1-9d2c-a636155dd72f`.
 
 ~~~~~~text
 그래 그럼 이제 이걸 구현해줘
-~~~~~~
-
-### 112. 2026-11-25T15:49:37.741+09:00 — Codex Desktop, gpt-6-sol
-
-Source session: `01a21138-a3e8-79e1-9d2c-a636155dd72f`.
-
-~~~~~~text
-맞아 도커가 없어서 그건 못해
-~~~~~~
-
-### 113. 2026-11-25T15:56:21.360+09:00 — Codex Desktop, gpt-6-sol
-
-Source session: `01a21138-a3e8-79e1-9d2c-a636155dd72f`.
-
-~~~~~~text
-시간 얼마나 더 걸려?
 ~~~~~~
 
 ### 114. 2026-11-25T16:05:21.149+09:00 — Codex Desktop, gpt-6-sol
@@ -1128,22 +1040,6 @@ Source session: `01a21186-9c11-7450-a562-637802247874`.
 What would you like to change? (추천)
 ~~~~~~
 
-### 136. 2026-11-25T17:12:38.547+09:00 — Codex Desktop, gpt-6.1-sol
-
-Source session: `01a21186-9c11-7450-a562-637802247874`.
-
-~~~~~~text
-지금까지 작업한 걸 완료하면 풀리퀘로 올려줘
-~~~~~~
-
-### 137. 2026-11-25T17:12:44.857+09:00 — Codex Desktop, gpt-6.1-sol
-
-Source session: `01a21186-9c11-7450-a562-637802247874`.
-
-~~~~~~text
-관련 이슈도 다 닫아줘
-~~~~~~
-
 ### 138. 2026-11-25T17:36:11.276+09:00 — Codex Desktop, gpt-6.1-sol
 
 Source session: `01a21186-9c11-7450-a562-637802247874`. Attachment present (content not transcribed).
@@ -1206,52 +1102,6 @@ Source session: `01a22521-c1ab-7c20-bb19-67d84e62ad5e`.
 
 ~~~~~~text
 그리고 온보딩 과정이 너무 길다는 피드백이 있는데 어떻게 개선하면 좋을까?
-~~~~~~
-
-### 146. 2026-11-29T11:32:53.970+09:00 — Codex Desktop, gpt-6-sol
-
-Source session: `01a22521-c1ab-7c20-bb19-67d84e62ad5e`.
-
-~~~~~~text
-이슈는 안 올려도돼
-~~~~~~
-
-### 147. 2026-11-29T11:38:27.705+09:00 — Codex Desktop, gpt-6-sol
-
-Source session: `01a22521-c1ab-7c20-bb19-67d84e62ad5e`.
-
-~~~~~~text
-1. 나를 이해해준다는 느낌을 빨리 줘보자!: 즉 나를 이해하는 agent다. 생각이 달라지는 것임.
-
-\
-\
--> 온보딩시 제안 3개 주기.\
-\
--> 첫 체험이 너무 늦어. 온보딩때\
-\
--> 내 일정의 히트맵.\
-내 라이프스타일을 주어진 내에서 최대한 분석하기 \*분석하는 티 라도 내기.\
-\
--> 경쟁상대는 상대방 일정을 못본다. 상대방 일정을 이해하기 어려움.보여주기의 문제다 - 라는 관점
-
-
-
-- 내가 하나하나 지정할 것 없이 미팅 잡아주는 미팅 에이전트.
-
-\
-\
--> 이 문제가 맞는지 아닌지 어떻게 검증하나?
-
-
-
-- 제품의 컨셉이 어려운 건 사실이다.근데 우리는 이해중. 이해 시키면 될거다! 라는게 우리 생각인데.
-
-\
-\
-근데 제품의 컨셉이 어려운건 사실임!\
-\
-유저가 이게 어떻게 돌아가는지 상상하기가 어렵다. 이것저것 많은 엔드포인트가 있어서, 설명하기가 어려워. 첨 본 사람이 이해하기 어려워.\
--> 참고로 이런 의견이 있엇어
 ~~~~~~
 
 ### 148. 2026-11-29T11:44:17.235+09:00 — Codex Desktop, gpt-6-sol
@@ -1790,14 +1640,6 @@ Source session: `01a22ad3-7a07-7901-8d21-61c646295e8d`.
 이번에는 “열린 카드가 단순히 대화 끝으로 이동한다”로 처리하지 않고, 새 메시지에 해당하는 시점으로 현재 카드가 따라가도록 해야 합니다. -> 이게 무슨 말이야
 ~~~~~~
 
-### 209. 2026-11-30T14:53:19.230+09:00 — Codex Desktop, gpt-6-sol
-
-Source session: `01a22530-5695-73a2-9394-ed5f5ef10270`.
-
-~~~~~~text
-응 이것도 피알 올려줘
-~~~~~~
-
 ### 210. 2026-11-30T14:53:40.519+09:00 — Codex Desktop, gpt-6-luna
 
 Source session: `01a22ad3-7a07-7901-8d21-61c646295e8d`.
@@ -1828,30 +1670,6 @@ Source session: `01a22ad3-7a07-7901-8d21-61c646295e8d`. Attachment present (cont
 
 ~~~~~~text
 그리고 세팅 모달에서 connected apps의 에이전트에 보낼 메세지도 부킹링크처럼 클릭하면 복사되게 해주고, 지금 회원 탈퇴 기능이 preference 맨 밑에만 보이는데 이거 좀 다른데 둘 데 없을까?
-~~~~~~
-
-### 214. 2026-11-30T15:15:32.817+09:00 — Codex Desktop, gpt-6-luna
-
-Source session: `01a22ad3-7a07-7901-8d21-61c646295e8d`.
-
-~~~~~~text
-다하고 풀리퀘 올려줘
-~~~~~~
-
-### 215. 2026-11-30T15:26:06.594+09:00 — Codex Desktop, gpt-6-sol
-
-Source session: `01a22ad3-7a07-7901-8d21-61c646295e8d`.
-
-~~~~~~text
-얼마나 더 걸려?
-~~~~~~
-
-### 216. 2026-11-30T15:26:10.086+09:00 — Codex Desktop, gpt-6-sol
-
-Source session: `01a22ad3-7a07-7901-8d21-61c646295e8d`.
-
-~~~~~~text
-얼마나 더 걸려?
 ~~~~~~
 
 ### 217. 2026-11-30T15:26:57.745+09:00 — Codex Desktop, gpt-6-sol
