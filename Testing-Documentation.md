@@ -624,7 +624,7 @@ Iteration 5 results will record alpha dates, participant counts, issue severity,
 
 ### Alpha testing results (2026-11-30)
 
-Alpha testing was conducted on 2026-11-04 with four participants: Hyeonwoo Song, Yusang Yoon, Jinyoung Park, and Josephine. All four participants completed scenarios S1–S5.
+Alpha testing was conducted on 2026-11-30 with four participants: Hyeonwoo Song, Yusang Yoon, Jinyoung Park, and Josephine. All four participants completed scenarios S1–S5.
 
 | Scenario | Completion | Findings |
 |---|---:|---|
