@@ -622,9 +622,9 @@ Collect feedback through a short post-task survey and interviews, and track bugs
 
 Iteration 5 results will record alpha dates, participant counts, issue severity, and issues or PRs fixed before beta. They will also record the beta release tag, testing period, participant count, quantitative outcomes, main qualitative findings, and issues or PRs fixed before the final release.
 
-### Alpha testing results (2026-11-04)
+### Alpha testing results (2026-11-30)
 
-Alpha testing was conducted on 2026-11-04 with four participants: Hyeonwoo Song (송현우), Yusang Yoon (윤유상), Jinyoung Park (박진영), and Josephine (조세핀). All four participants completed scenarios S1–S5.
+Alpha testing was conducted on 2026-11-04 with four participants: Hyeonwoo Song, Yusang Yoon, Jinyoung Park, and Josephine. All four participants completed scenarios S1–S5.
 
 | Scenario | Completion | Findings |
 |---|---:|---|
