@@ -5,7 +5,7 @@
 1. 어제 한 일  
 • KakaoTalk 재초대 인사 수정·확인 기록, 방 호출 시 날짜 질문  
 • 통합·E2E 테스트를 최근 화면 변경(Geist 헤더, 설정, 대시보드 주)에 맞춰 정비  
-• 설정 채팅 슬롯 미리보기, 폰 대시보드 주 제목 줄바꿈, 단순 yes 처리 수정  
+• 설정 채팅 슬롯 미리보기, 폰 대시보드 주 제목 줄바꿈, 단순 yes 처리 수정
 2. 오늘 할 일  
 • Iteration 5 문서 업데이트 (Requirements·Design 5.0, 스탠드업, 프로젝트 일정)  
 • Telegram 채널 제외 결정 반영  
@@ -19,10 +19,10 @@
 **조유진**
 
 1. 어제 한 일  
-• Iteration 5 UAT 및 Alpha Testing 분석 자료 검토
+• Iteration 5 UAT 및 Alpha Testing 분석 자료 검토  
 2. 오늘 할 일  
-• UAT analysis 진행
-• Alpha testing analysis 진행
+• UAT analysis 문서 정리  
+• Alpha Testing analysis 문서 정리
 
 **미제출**
 
@@ -49,9 +49,9 @@
 **조유진**
 
 1. 어제 한 일  
-• UAT 시나리오와 Alpha Testing 항목 정리
+• 게스트 UX를 웹채팅에서 iMessage·KakaoTalk으로 전환하는 사용자 여정과 채널별 진입·복귀 지점 정리
 2. 오늘 할 일  
-• UAT 및 Alpha Testing 분석 보완
+• 호스트·게스트 양쪽에서 규칙 기반 후보 슬롯을 넘어 AI 추천을 제공하기 위해 필요한 입력 정보와 예외 케이스 목록화
 
 **미제출**
 
@@ -69,9 +69,9 @@
 **조유진**
 
 1. 어제 한 일  
-• Iteration 5 테스트 범위와 사용자 흐름 확인
+• 호스트·게스트 일정 조건과 선호 정보를 바탕으로 규칙 기반 후보 슬롯 이후 AI 추천이 맡을 역할 및 추천 기준 정리
 2. 오늘 할 일  
-• UAT 시나리오 및 Alpha Testing 분석 진행
+• 추천 결과가 기존 규칙 기반 가능 시간 검증을 벗어나지 않도록 입력·출력과 검증 경계 설계
 
 **미제출**
 
