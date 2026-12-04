@@ -1,6 +1,6 @@
 # Iteration 5 Prompt Log — Haesung
 
-November 21–December 4, 2026 (Asia/Seoul). This page contains 73 chronological input records. The original wording and language are retained; private links, local paths, and omitted attachments are marked in the records.
+November 21–December 4, 2026 (Asia/Seoul). This page reproduces the `Complete chronological input-prompt log` section of the supplied `iteration-5-ai-evidence-haisu.md` file. The entries keep their original wording and language, including the source file’s marked redactions and omitted attachments.
 
 [Back to Iteration 5 Prompt Log](https://github.com/snuhcs-course/swpp-2026-project-team-01/wiki/Iteration-5-Prompt-Log)
 
