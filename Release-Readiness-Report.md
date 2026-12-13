@@ -1,8 +1,6 @@
 # Release Readiness Report — Find Me a Time
 
-Team 01 · SWPP 2026 · Report date 2026-12-13 · Evaluated against the [Beta Testing Plan](Beta-Testing-Plan) (version 1, 2026-11-29)
-
-The quantitative results below come from PostHog project 776248, GitHub issues and pull requests, or CI. Section 2 records the source queries.
+Team 01 · SWPP 2026 · Report date 2026-12-13
 
 ## 1. Executive Summary and Release Decision
 
@@ -11,7 +9,7 @@ The quantitative results below come from PostHog project 776248, GitHub issues a
 | Evaluated build | Final beta build: commit [`2f6b0621`](https://github.com/snuhcs-course/swpp-2026-project-team-01/commit/2f6b06213c62c1ebfec3cad53d519bb9f5a6fbc5), the last production deployment before the beta closed (2026-12-11 23:25 KST). Release candidate: `main` at [`278966a0`](https://github.com/snuhcs-course/swpp-2026-project-team-01/commit/278966a0) (2026-12-12), which adds 11 commits, mostly beta fixes. No release tag was cut; production deploys from every push to `main`. |
 | Deployment | https://findmeatime.com (Vercel Production, Supabase project `anelszynxtvxoxqvzgqt`) |
 | Beta period | Planned 2026-12-07 (Mon) to 2026-12-11 (Fri). Activity started on 12-08: PostHog has no tester activity on 12-07. 12-12 is reported separately as post-beta evidence. |
-| Testers | In-class: 4 assigned by the course (the same four as alpha). External: **6 testers—2 founders, 2 venture capitalists, and 2 graduate students—matching the product's target personas**. 8 testers answered the satisfaction survey (see the survey results in section 3). Telemetry: 14 host accounts signed in during the beta and 48 guest requests were started (21 one-to-one, 27 group). The analytics "Internal / Test users" cohort was empty, so team accounts are **included** in the telemetry (see the telemetry qualifications below). |
+| Testers | In-class: 4 assigned by the course (the same four as alpha). External: **6 testers—2 founders, 2 venture capitalists, and 2 graduate students—matching the product's target personas**. 8 testers answered the satisfaction survey (see the survey results in section 3). Telemetry: 14 host accounts signed in during the beta and 48 guest requests were started (21 one-to-one, 27 group). The analytics "Internal / Test users" cohort was empty, so team accounts are **included** in the telemetry. |
 | Deployments during the beta | 40 production deploy runs (35 succeeded, 5 failed and were not served), so the build changed daily. |
 
 **Key findings**
@@ -34,9 +32,8 @@ The analysis uses these data sources and definitions:
 | GitHub Actions | Test status and deployed commits (§1, §4) |
 | Supabase production database | Not queried. The plan names it as the reference for requests, decisions and bookings. |
 
-The window is 2026-12-07 00:00 to 2026-12-11 23:59 KST unless stated otherwise. A host is a distinct host account ID with `host_signed_in` or `setup.confirm_settings` in the window. Metric definitions follow §3 of the Beta Testing Plan; any deviation is noted in the row.
 
-The course-required metrics were:
+Telemetry analysis:
 
 | Metric | Target | Measured in the beta window | Result |
 |---|---|---|:---:|
@@ -66,9 +63,9 @@ The measured results against the beta plan are:
 | O1 | Same-cause drop-off | no step loses > 2 testers to one cause | #704 stopped 2 hosts at the setup review (see the setup funnel below) | Met (at the limit) |
 | O1 | Tester churn (active on first day, inactive 12-10 – 12-11) | ≤ 30% | **2 / 14 (14%)** | Met |
 | O2 | Request completion (booked, declined or withdrawn ÷ created) | ≥ 60% | PostHog proxy: **5 / 11 (45%)** submitted one-to-one requests (4 booked, 1 declined); 4 requests expired. Database check pending | Not met (provisional) |
-| O2 | Assistant turns to a proposal | median ≤ 8 | Requester sessions averaged 2.8 completed turns (34 turns / 12 sessions); per-request median not computable (see the telemetry qualifications below) | Met (proxy) |
+| O2 | Assistant turns to a proposal | median ≤ 8 | Requester sessions averaged 2.8 completed turns (34 turns / 12 sessions); per-request median not computable | Met (proxy) |
 | O2 | Double bookings, bookings without approval | 0 | 0 duplicate or fenced booking jobs; 4 bookings against ≥ 4 recorded host approvals | Met (database check pending) |
-| O3 | Host decisions made in a messenger | ≥ 50% | **4 / 8 (50%)**, inferred from surrounding events (see the telemetry qualifications below) | Met (low confidence) |
+| O3 | Host decisions made in a messenger | ≥ 50% | **4 / 8 (50%)**, inferred from surrounding events | Met (low confidence) |
 | O3 | Assistant claimed an action it did not take | 0 | 0 reported. One capability misstatement ([#675](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/675): "cannot re-run the analysis") | Met |
 | O4 | Agent turn failure rate | ≤ 3% | **0 / 319 (0%)** | Met |
 | O4 | Command failure rate | ≤ 2% | **98 / 451 (21.7%)**; 3.8% excluding #704 | Not met |
@@ -113,23 +110,6 @@ The beta also showed:
 - **Group scheduling dominated real use.** 27 of the 48 guest requests were group meetings, and most messages came from KakaoTalk group rooms. The plan's objectives are about one-to-one meetings, so this traffic has no success criterion in the plan.
 - The beta build was redeployed 40 times in five days. Fixes reached testers within hours, but early and late testers used different builds.
 - A tester-reported ranking defect ([#718](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/718)): "nearest time" alternatives skip a free start that overlaps the requested slot.
-
-Interpretation of the telemetry requires these qualifications:
-
-- **Evaluation scope.** The external tester group met the six-person requirement: two founders, two venture capitalists, and two graduate students. The telemetry includes 14 host accounts and 11 submitted one-to-one requests over four active days, including team accounts.
-- **Team accounts are included.** The internal-user cohort was empty during the beta, and at least two of the 14 host accounts belong to team members.
-- **Instrumentation arrived mid-beta.** `host_signed_in`, `calendar_connected` and `message_send` start on 12-08, so a sign-in on 12-07 would be missing (PostHog shows no activity that day).
-- **Request IDs are not linked.** `request.start` uses a guest pseudonym and later request events use a request pseudonym, so funnels and time to booking cannot be computed per request from PostHog. Time to booking is **not measured** here.
-- **The decision channel is inferred.** Decision events carry no channel. A decision with web events in the preceding 3 minutes and no agent tool call counts as web; one made through an agent tool call with no web activity counts as messenger.
-- **Not cross-checked with the database**, which the plan names as the reference for every O2 count.
-
-The source queries were:
-
-- PostHog project 776248 (US), queried with `posthog-cli api call execute-sql` on 2026-12-13. Window `toDate(toTimeZone(timestamp,'Asia/Seoul')) BETWEEN '2026-12-07' AND '2026-12-11'`.
-- Command failure rate: `command_failed` ÷ (`command_failed` + events whose name matches `^[a-z_]+\.[a-z_.]+$`).
-- Host setup: per `distinct_id` (host account ID), the first `setup.confirm_settings` minus the first event of that account in the window.
-- Deployed commit: the latest successful `Deploy production` run before 2026-12-11 15:00 UTC.
-- [Beta Testing Plan](Beta-Testing-Plan), [Testing Documentation](Testing-Documentation), [Telemetry map](https://github.com/snuhcs-course/swpp-2026-project-team-01/blob/main/documentations/technical_specification/18_telemetry_map.md).
 
 ## 3. App-Specific AI Quality Evaluation
 
