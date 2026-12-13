@@ -11,6 +11,8 @@ Find Me a Time ([findmeatime.com](https://findmeatime.com)) · Code baseline `d1
 - [Abstract](#abstract)
 - [1. Document revision history](#1-document-revision-history)
 - [2. System architecture](#2-system-architecture)
+  - [2.1 External libraries](#21-external-libraries)
+  - [2.2 Architectural decisions](#22-architectural-decisions)
 - [3. Design details](#3-design-details)
   - [3.1 Main flow](#31-main-flow)
   - [3.2 Request states](#32-request-states)
@@ -73,6 +75,29 @@ flowchart TD
 
 The shared command pipeline applies the same permissions and revision checks across clients. A host has one assistant conversation, and decisions refer to a specific request. An ambiguous reply leaves the request unchanged.
 
+### 2.1 External libraries
+
+| Library | Use |
+|---|---|
+| Next.js 16.4, React 19.2, TypeScript 7.0 | Web service and shared domain code |
+| eve 0.80, AI SDK 7.0 | Agent sessions, tools and model calls |
+| `postgres` 3.4, Supabase JS 2.118 | Database access and sign-in |
+| Zod 4.6 | Input validation and shared schemas |
+| Tailwind CSS 4.3, Radix UI 1.6 | Styling and accessible components |
+| Spectrum (`@spectrum-ts/*`) 12.14 | Photon messaging SDK |
+| PostHog JS 1.447, Node 5.64 | Product analytics and error tracking |
+
+### 2.2 Architectural decisions
+
+| Decision | Reason |
+|---|---|
+| One command pipeline for every client | Web, messenger, email, MCP and CLI follow the same permissions and version checks. |
+| Code decides feasibility and the model only ranks | Generated text cannot override a calendar conflict, buffer or trip. |
+| Job queue in PostgreSQL, not a separate queue service | A job commits or rolls back with the change that needs it. |
+| Event ID fixed before calling Google | A lost response can be checked by ID, which prevents a second event. |
+| Relay devices for SMS and KakaoTalk | KakaoTalk has no API for personal accounts, and we found no affordable API for Korean SMS. |
+| Group answers stored as ordinary requests | Identity, Calendar consent and data retention reuse the one-to-one code. |
+
 ## 3. Design details
 
 ### 3.1 Main flow
@@ -130,6 +155,77 @@ Mutations carry a resource ID, a retry key and an expected revision where needed
 
 The core records are `host_accounts`, `host_settings`, `requests`, `evaluations`, `proposals`, `agreements`, `approvals` and `bookings`. Each request can accumulate evaluations and proposal versions. Guest agreements and host approvals refer to a specific proposal, and a booking records the approval that authorized it.
 
+```mermaid
+erDiagram
+  host_accounts ||--o| host_settings : has
+  host_accounts |o--o{ requests : receives
+  host_accounts |o--o{ group_meetings : hosts
+  group_meetings |o--o{ requests : "member answers"
+  group_meetings ||--o{ group_meeting_options : offers
+  requests ||--o{ evaluations : "time searches"
+  evaluations ||--o{ proposals : produces
+  proposals ||--o| agreements : "guest agrees"
+  proposals ||--o{ approvals : "host approves"
+  approvals ||--o{ bookings : authorizes
+  host_accounts {
+    uuid id PK
+    text status
+  }
+  host_settings {
+    uuid host_account_id PK, FK
+    int revision
+    jsonb settings
+  }
+  requests {
+    uuid id PK
+    uuid host_account_id FK
+    uuid group_meeting_id FK
+    text state
+    int revision
+    jsonb details
+  }
+  evaluations {
+    uuid id PK
+    uuid request_id FK
+    text state
+    jsonb candidates
+  }
+  proposals {
+    uuid id PK
+    uuid evaluation_id FK
+    int version
+    timestamptz start_at
+    timestamptz end_at
+  }
+  agreements {
+    uuid id PK
+    uuid proposal_id FK
+    timestamptz agreed_at
+  }
+  approvals {
+    uuid id PK
+    uuid proposal_id FK
+    timestamptz approved_at
+  }
+  bookings {
+    uuid id PK
+    uuid approval_id FK
+    text event_id
+    text state
+  }
+  group_meetings {
+    uuid id PK
+    uuid host_account_id FK
+    text state
+  }
+  group_meeting_options {
+    uuid group_meeting_id PK, FK
+    int position PK
+    timestamptz starts_at
+    text place
+  }
+```
+
 - Editing a proposal creates a new version. Timestamps are stored as instants alongside the person’s IANA time zone.
 - Each group member’s answer is stored as a `requests` record tied to its `group_meetings` record. `group_meeting_options` stores the resulting times and places.
 - `jobs` stores pending work, and `command_outcomes` stores results for safe replay. The private `app` schema has row-level security enabled with no policies and is outside the public Supabase API.
@@ -179,12 +275,58 @@ Commands verify authority using the actor from the session. Code handles KakaoTa
 
 ### 4.1 Command
 
-Routes and assistant tools pass a `CommandDefinition`, such as `approveCommand`, to `runCommand`. Each definition specifies the operation, input schema and transaction logic. The invoker handles authentication, validation and replay, so a repeated approval returns the saved outcome.
+- **Location:** `lib/server/commands.ts`, with commands such as `approveCommand` in `lib/server/bookings.ts`.
+- **Problem:** The same action can arrive from the web, a messenger, email or MCP, and it can arrive twice.
+- **Why this pattern:** Separate handlers for each client would duplicate the permission and retry checks. With command objects, one invoker runs them for every action.
+- **Benefit:** A repeated approval returns the saved outcome instead of booking twice.
+- **Roles:** `CommandDefinition` is the command interface, `approveCommand` a concrete command and `runCommand` the invoker. Routes and assistant tools are the clients.
+
+```typescript
+export type CommandDefinition<Input, Result> = {
+  readonly operation: CommandOperationEvent;
+  readonly input: z.ZodType<Input>;
+  readonly run: (tx: Transaction, context: CommandContext<Input>) => Promise<Result>;
+};
+
+// runCommand, inside one transaction
+if (saved) return { replayed: true, result: saved.result };
+const result = await command.run(tx, { actor: verified, input: parsed.data /* ... */ });
+```
 
 ### 4.2 Adapter
 
-`MessagingTransport` gives the outbox a common `send` interface for Photon and SMS Gate. The outbox can switch providers without changing notice or command logic. The KakaoTalk relay collects messages directly from the shared outbox.
+- **Location:** `lib/server/messaging.ts`, `photon.ts`, `sms-gate.ts` and `imessage-outbox.ts` in the same folder.
+- **Problem:** Photon and SMS Gate use different calls, message formats and errors.
+- **Why this pattern:** Calling each provider directly would put its details in the outbox. An adapter keeps them in one file per provider.
+- **Benefit:** The outbox can switch providers without changing notice or command logic, and tests can use a stand-in.
+- **Roles:** `MessagingTransport` is the target interface. `spectrumTransport` and `smsGateClient` are adapters, the provider APIs are adaptees and the outbox is the client. The KakaoTalk relay collects messages directly from the shared outbox.
+
+```typescript
+export type MessagingTransport<Message, Receipt> = {
+  readonly endpoint: string;
+  readonly send: (message: Message) => Promise<Receipt>;
+};
+
+// imessage-outbox.ts
+const rowTransport = row.channel === "sms" ? sms() : transport;
+```
 
 ### 4.3 Strategy with a handler registry
 
-The worker selects a `JobHandler` from `JOB_HANDLERS` in `lib/server/job-handlers.ts` by job kind. Booking, evaluation and group close each supply their own logic. The worker handles claiming, retries and failure consistently, and commits job completion with the handler’s writes.
+- **Location:** `lib/server/job-handlers.ts` and `lib/server/job-worker.ts`.
+- **Problem:** Booking, evaluation, group close and other jobs need different logic but the same claiming, retries and failure handling.
+- **Why this pattern:** A `switch` in the worker would grow with every job kind. A registry lets the worker look up the handler by name.
+- **Benefit:** A new job kind needs a handler and one registry entry. Job completion commits with the handler’s writes.
+- **Roles:** `JobHandler` is the strategy interface, `createBookingHandler()` returns a concrete strategy and `runWorkerBatch` is the context.
+
+```typescript
+export const JOB_HANDLERS: Readonly<Record<string, JobHandler>> = {
+  [BOOKING_JOB]: createBookingHandler(),
+  [EVALUATION_JOB]: createEvaluationHandler(),
+  [GROUP_CLOSE_JOB]: createGroupCloseHandler(),
+  // ...
+};
+
+// job-worker.ts
+result = await processJob(deps.db, job, deps.handlers[job.kind]!);
+```
