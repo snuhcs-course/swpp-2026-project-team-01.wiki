@@ -6,7 +6,7 @@ Team 01 · SWPP 2026 · Report date 2026-12-13
 
 | Item | Value |
 |---|---|
-| Evaluated build | The final build is commit [`2f6b06213c62c1ebfec3cad53d519bb9f5a6fbc5`](https://github.com/snuhcs-course/swpp-2026-project-team-01/commit/2f6b06213c62c1ebfec3cad53d519bb9f5a6fbc5). |
+| Evaluated build | The final build is commit [`70a37525f7ccad80ad47287eaf7615d1da893aee`](https://github.com/snuhcs-course/swpp-2026-project-team-01/commit/70a37525f7ccad80ad47287eaf7615d1da893aee). |
 | Deployment | https://findmeatime.com (Vercel Production, Supabase project `anelszynxtvxoxqvzgqt`) |
 | Beta period | Beta testing took place from 2026-12-08 (Tue) to 2026-12-11 (Fri). Activity on 12-12 is reported separately as post-beta evidence. |
 | Testers | In-class: 4 assigned by the course (the same four as alpha). External: **6 testers—2 founders, 2 venture capitalists, and 2 graduate students—matching the product's target personas**. 8 testers answered the satisfaction survey (see the survey results in section 3). Telemetry: 14 host accounts signed in during the beta and 48 guest requests were started (21 one-to-one, 27 group). The analytics "Internal / Test users" cohort was empty, so team accounts are **included** in the telemetry. |
