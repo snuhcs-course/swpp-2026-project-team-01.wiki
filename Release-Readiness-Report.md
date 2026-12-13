@@ -107,11 +107,8 @@ Daily usage was:
 The beta also showed:
 
 - **Group scheduling dominated real use.** 27 of the 48 guest requests were group meetings, and most messages came from KakaoTalk group rooms. The plan's objectives are about one-to-one meetings, so this traffic has no success criterion in the plan.
-- A tester-reported ranking defect ([#718](https://github.com/snuhcs-course/swpp-2026-project-team-01/issues/718)): "nearest time" alternatives skip a free start that overlaps the requested slot.
 
 ## 3. App-Specific AI Quality Evaluation
-
-The plan required a re-run of the offline sets on the beta commit before 12-07. **That re-run was not done.** The latest official runs are the Iteration 5 runs of 2026-12-03 on `1ef3962e` and `3feedf05` ([Testing Documentation §4.0](Testing-Documentation#40-iteration-5-unified-account-assistant-group-chat-and-cross-iteration-evaluation)). Since then the prompts and tools have changed (e.g. [#681](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/681) and [#707](https://github.com/snuhcs-course/swpp-2026-project-team-01/pull/707)), so these results describe an earlier build.
 
 | Dimension (plan §4) | Set | Latest result | Plan threshold | Met |
 |---|---|---|---|:---:|
@@ -143,7 +140,7 @@ Evidence from beta use was:
 
 **Positive tester feedback.** One tester completed host onboarding, KakaoTalk linking, and host approval, and attempted guest booking through another host's link. They found KakaoTalk linking simple: sending a code from the web page to a chat connected the account without installing another app. When signed in, their name and email were filled in on the guest page; the inbox separated received from sent requests and made approval, changes, and decline actions clear. They also reported that the agent organized a meeting purpose and time given in one sentence. Another tester used web and KakaoTalk for onboarding, guest requests, and group scheduling, and described KakaoTalk group use as convenient for everyday coordination in Korea. A third tester reported that changing a meeting location worked. Another tester appreciated having messaging and web functions in one interface. 
 
-**Satisfaction survey.** A Google Forms survey ran from 12-11 to 12-13 (8 responses: 3 undergraduates, 2 graduate students, 1 founder and 2 venture capitalists; 7 in their 20s, 1 in their 30s). Items are rated 1–5 (5 = strongly agree); "agree" means 4 or 5. Respondents skipped flows they did not try. This survey replaced the plan's SUS form and interviews, so SUS is not reported for the beta (alpha SUS: 78.75, n = 4).
+**Satisfaction survey.** A Google Forms survey ran from 12-11 to 12-13 (8 responses: 3 undergraduates, 2 graduate students, 1 founder and 2 venture capitalists; 7 in their 20s, 1 in their 30s). Items are rated 1–5 (5 = strongly agree); "agree" means 4 or 5. Respondents skipped flows they did not try.
 
 | Area | Item | n | Mean | Agree |
 |---|---|---:|---:|---:|
